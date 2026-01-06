@@ -2,24 +2,26 @@
 
 OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, and eMMC flash chips. Below is a list of tested and known-working chips.
 
-## Supported Platforms (v1.5+)
+## Supported Platforms (v1.6+)
 
-| Platform | Parallel NAND | SPI NAND | eMMC | WiFi |
-|----------|---------------|----------|------|------|
-| RP2040 (Pico) | ✅ GPIO | ✅ SPI0 | ✅ SPI1 | ❌ |
-| STM32F1 (Blue Pill) | ✅ GPIO | ✅ SPI1 | ✅ SPI2 | ❌ |
-| STM32F4 (Black Pill) | ✅ FSMC* | ✅ SPI1 | ✅ SPI2 | ❌ |
-| ESP32 | ✅ GPIO | ✅ VSPI | ✅ VSPI | ✅ |
+| Platform | Parallel NAND | SPI NAND | SPI NOR | eMMC | UFS | WiFi |
+|----------|---------------|----------|---------|------|-----|------|
+| RP2040 (Pico) | ✅ GPIO | ✅ SPI0 | ✅ SPI0 | ✅ SPI1 | ❌ | ❌ |
+| STM32F1 (Blue Pill) | ✅ GPIO | ✅ SPI1 | ✅ SPI1 | ✅ SPI2 | ❌ | ❌ |
+| STM32F4 (Black Pill) | ✅ FSMC* | ✅ SPI1 | ✅ SPI1 | ✅ SPI2 | ❌ | ❌ |
+| ESP32 | ✅ GPIO | ✅ VSPI | ✅ VSPI | ✅ VSPI | ❌ | ✅ |
 
 *FSMC available on STM32F446 only
 
 ## Interface Types
 
-OpenFlash supports three types of flash interfaces:
+OpenFlash supports five types of flash interfaces:
 
-- **Parallel NAND** - Traditional 8-bit parallel interface (ONFI)
+- **Parallel NAND** - Traditional 8-bit/16-bit parallel interface (ONFI)
 - **SPI NAND** - Serial Peripheral Interface NAND (v1.1+)
+- **SPI NOR** - Serial Peripheral Interface NOR flash (v1.6+)
 - **eMMC** - Embedded MultiMediaCard via SPI mode (v1.2+)
+- **UFS** - Universal Flash Storage (v1.6+, detection only)
 
 ## Fully Tested ✅
 
@@ -238,3 +240,114 @@ eMMC chips use MMC protocol over SPI interface. OpenFlash v1.2+ supports the fol
 | 0x88 | Foresee |
 | 0x90 | Hynix |
 | 0xFE | Micron |
+
+---
+
+## SPI NOR Database (v1.6+)
+
+SPI NOR flash chips use standard SPI interface with JEDEC ID auto-detection. OpenFlash v1.6+ supports the following SPI NOR chips:
+
+### Winbond W25Q Series
+| Model | Capacity | Page | Sector | QSPI | Voltage | JEDEC ID |
+|-------|----------|------|--------|------|---------|----------|
+| W25Q16JV | 2MB | 256B | 4KB | ✅ | 3.3V | EF 40 15 |
+| W25Q32JV | 4MB | 256B | 4KB | ✅ | 3.3V | EF 40 16 |
+| W25Q64JV | 8MB | 256B | 4KB | ✅ | 3.3V | EF 40 17 |
+| W25Q128JV | 16MB | 256B | 4KB | ✅ | 3.3V | EF 40 18 |
+| W25Q256JV | 32MB | 256B | 4KB | ✅ | 3.3V | EF 40 19 |
+| W25Q512JV | 64MB | 256B | 4KB | ✅ | 3.3V | EF 40 20 |
+| W25Q16JV-IQ | 2MB | 256B | 4KB | ✅ | 3.3V | EF 70 15 |
+| W25Q32JV-IQ | 4MB | 256B | 4KB | ✅ | 3.3V | EF 70 16 |
+| W25Q64JV-IQ | 8MB | 256B | 4KB | ✅ | 3.3V | EF 70 17 |
+| W25Q128JV-IQ | 16MB | 256B | 4KB | ✅ | 3.3V | EF 70 18 |
+
+### Macronix MX25L Series
+| Model | Capacity | Page | Sector | QSPI | Voltage | JEDEC ID |
+|-------|----------|------|--------|------|---------|----------|
+| MX25L1606E | 2MB | 256B | 4KB | ✅ | 3.3V | C2 20 15 |
+| MX25L3206E | 4MB | 256B | 4KB | ✅ | 3.3V | C2 20 16 |
+| MX25L6406E | 8MB | 256B | 4KB | ✅ | 3.3V | C2 20 17 |
+| MX25L12835F | 16MB | 256B | 4KB | ✅ | 3.3V | C2 20 18 |
+| MX25L25635F | 32MB | 256B | 4KB | ✅ | 3.3V | C2 20 19 |
+| MX25L51245G | 64MB | 256B | 4KB | ✅ | 3.3V | C2 20 1A |
+| MX25U1635F | 2MB | 256B | 4KB | ✅ | 1.8V | C2 25 35 |
+| MX25U3235F | 4MB | 256B | 4KB | ✅ | 1.8V | C2 25 36 |
+| MX25U6435F | 8MB | 256B | 4KB | ✅ | 1.8V | C2 25 37 |
+| MX25U12835F | 16MB | 256B | 4KB | ✅ | 1.8V | C2 25 38 |
+
+### ISSI IS25LP Series
+| Model | Capacity | Page | Sector | QSPI | Voltage | JEDEC ID |
+|-------|----------|------|--------|------|---------|----------|
+| IS25LP016D | 2MB | 256B | 4KB | ✅ | 3.3V | 9D 60 15 |
+| IS25LP032D | 4MB | 256B | 4KB | ✅ | 3.3V | 9D 60 16 |
+| IS25LP064D | 8MB | 256B | 4KB | ✅ | 3.3V | 9D 60 17 |
+| IS25LP128F | 16MB | 256B | 4KB | ✅ | 3.3V | 9D 60 18 |
+| IS25LP256D | 32MB | 256B | 4KB | ✅ | 3.3V | 9D 60 19 |
+| IS25LP512M | 64MB | 256B | 4KB | ✅ | 3.3V | 9D 60 1A |
+| IS25WP016D | 2MB | 256B | 4KB | ✅ | 1.8V | 9D 70 15 |
+| IS25WP032D | 4MB | 256B | 4KB | ✅ | 1.8V | 9D 70 16 |
+| IS25WP064D | 8MB | 256B | 4KB | ✅ | 1.8V | 9D 70 17 |
+| IS25WP128F | 16MB | 256B | 4KB | ✅ | 1.8V | 9D 70 18 |
+
+### SPI NOR Manufacturer ID Reference
+| ID | Manufacturer |
+|----|--------------|
+| 0x01 | Spansion/Cypress |
+| 0x1F | Atmel/Microchip |
+| 0x20 | Micron/Numonyx |
+| 0x9D | ISSI |
+| 0xBF | SST/Microchip |
+| 0xC2 | Macronix |
+| 0xC8 | GigaDevice |
+| 0xEF | Winbond |
+
+---
+
+## UFS Database (v1.6+)
+
+UFS (Universal Flash Storage) chips are detected via descriptor parsing. OpenFlash v1.6+ supports UFS version detection and LUN enumeration:
+
+### Supported UFS Versions
+| Version | Max Speed | Features |
+|---------|-----------|----------|
+| UFS 2.0 | HS-G2 | Basic UFS |
+| UFS 2.1 | HS-G2 | Device health |
+| UFS 3.0 | HS-G4 | Write booster |
+| UFS 3.1 | HS-G4 | HPB, Write booster |
+| UFS 4.0 | HS-G5 | Advanced features |
+
+### UFS Manufacturer ID Reference
+| MID | Manufacturer |
+|-----|--------------|
+| 0x1AD | SK Hynix |
+| 0x1CE | Samsung |
+| 0x12C | Micron |
+| 0x198 | Toshiba/Kioxia |
+| 0x145 | Western Digital |
+
+---
+
+## 16-bit Parallel NAND (v1.6+)
+
+OpenFlash v1.6+ supports 16-bit (x16) parallel NAND chips. These chips use a 16-bit data bus instead of 8-bit.
+
+### Samsung x16 Chips
+| Model | Capacity | Page | Bus | ID |
+|-------|----------|------|-----|-----|
+| K9F1G16U0D | 128MB | 2KB | x16 | EC F1 00 95 |
+| K9F2G16U0D | 256MB | 2KB | x16 | EC DA 10 95 |
+| K9F4G16U0D | 512MB | 2KB | x16 | EC DC 10 95 |
+
+### Micron x16 Chips
+| Model | Capacity | Page | Bus | ID |
+|-------|----------|------|-----|-----|
+| MT29F1G16ABADAH4 | 128MB | 2KB | x16 | 2C F1 80 95 |
+| MT29F2G16ABAEAH4 | 256MB | 2KB | x16 | 2C DA 90 95 |
+| MT29F4G16ABADAH4 | 512MB | 2KB | x16 | 2C DC 90 95 |
+
+### SK Hynix x16 Chips
+| Model | Capacity | Page | Bus | ID |
+|-------|----------|------|-----|-----|
+| H27U1G16F2BTR | 128MB | 2KB | x16 | AD F1 00 1D |
+| H27U2G16F2CTR | 256MB | 2KB | x16 | AD DA 80 15 |
+| H27U4G16F2DTR | 512MB | 4KB | x16 | AD DC 90 95 |
