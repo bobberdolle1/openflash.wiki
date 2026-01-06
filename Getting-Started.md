@@ -10,12 +10,14 @@ This guide will help you get OpenFlash up and running.
 
 ### Hardware (choose one)
 - **Raspberry Pi Pico** (RP2040) - Recommended, ~$4
-- **Blue Pill** (STM32F103C8T6) - Budget option, ~$2
+- **STM32F4 Black Pill** (STM32F411) - Fastest, ~$5 (v1.5+)
+- **ESP32** - Wireless operation, ~$4 (v1.5+)
+- **STM32F1 Blue Pill** (STM32F103) - Budget option, ~$2
 
-### NAND Flash
-- Any ONFI-compliant parallel NAND flash
-- 8-bit data bus (16-bit not yet supported)
-- 3.3V operation
+### Flash Memory (supported types)
+- **Parallel NAND** - Any ONFI-compliant chip, 8-bit data bus, 3.3V
+- **SPI NAND** (v1.1+) - GigaDevice, Winbond, Macronix, Micron, Toshiba, XTX
+- **eMMC** (v1.2+) - Samsung, Micron, SanDisk, Toshiba, Kingston
 
 ## Installation
 
@@ -51,7 +53,19 @@ OpenFlash includes a mock device for testing:
 3. Click **"Scan"** - you'll see "OpenFlash Mock Device"
 4. Click **"Connect"**
 5. Click **"Dump NAND"**
-6. Explore the tabs: Hex View, Bitmap, Analysis
+6. Explore the tabs: Hex View, Bitmap, Analysis, **AI**
+
+## AI Analysis (v1.3+)
+
+The new AI tab provides intelligent analysis of your dumps:
+
+1. Load or dump data
+2. Click the **"🤖 AI"** tab
+3. View automatic analysis:
+   - **Patterns** - Encrypted, compressed, executable, text regions
+   - **Issues** - Bad blocks, bit errors, truncation warnings
+   - **Recovery** - Suggested actions with success probability
+   - **Tips** - Chip-specific recommendations
 
 ## Flashing Firmware
 
@@ -63,6 +77,21 @@ OpenFlash includes a mock device for testing:
 4. Pico appears as USB drive
 5. Copy `.uf2` file to the drive
 6. Pico reboots automatically
+
+### STM32F4 (Black Pill) — v1.5+
+
+1. Download `openflash-stm32f4.bin` from Releases
+2. Flash using one of:
+   - **DFU**: Hold BOOT0, connect USB, use `dfu-util`
+   - **ST-Link**: Use `st-flash` or STM32CubeProgrammer
+   - **probe-rs**: `probe-rs run --chip STM32F411CEUx`
+
+### ESP32 — v1.5+
+
+1. Download `openflash-esp32.bin` from Releases
+2. Install `espflash`: `cargo install espflash`
+3. Flash: `espflash flash openflash-esp32.bin`
+4. For WiFi mode: connect to "OpenFlash-XXXX" AP
 
 ### STM32F103 (Blue Pill)
 

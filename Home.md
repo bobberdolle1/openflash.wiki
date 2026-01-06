@@ -17,6 +17,27 @@ OpenFlash is an open-source toolkit for reading, writing, and analyzing NAND fla
 1. **Desktop Application** - Cross-platform GUI for controlling operations
 2. **Firmware** - Minimal code running on cheap microcontrollers
 3. **Core Library** - Shared logic for ECC, chip detection, and analysis
+4. **AI Engine** (v1.3+) - Intelligent pattern recognition and data recovery
+
+## Supported Platforms (v1.5+)
+
+| Platform | Price | Speed | WiFi | USB |
+|----------|-------|-------|------|-----|
+| RP2040 (Pico) | ~$4 | Medium | ❌ | CDC |
+| STM32F4 (Black Pill) | ~$5 | Fast | ❌ | OTG |
+| ESP32 | ~$4 | Medium | ✅ | UART* |
+| STM32F1 (Blue Pill) | ~$2 | Slow | ❌ | CDC |
+
+*ESP32-S2/S3/C3 have native USB
+
+## Key Features
+
+- **Multi-interface support** - Parallel NAND, SPI NAND, eMMC
+- **Multi-platform** - RP2040, STM32F1, STM32F4, ESP32
+- **WiFi operation** - Wireless dumping with ESP32 (v1.5+)
+- **AI-powered analysis** - Pattern detection, anomaly detection, recovery suggestions
+- **ECC correction** - Hamming, BCH-4/8/16 for bit error recovery
+- **Filesystem detection** - SquashFS, UBIFS, JFFS2, U-Boot, compression formats
 
 ## Philosophy
 

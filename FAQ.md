@@ -14,22 +14,28 @@ Yes! OpenFlash is 100% free and open-source under the MIT license.
 - Linux (Ubuntu 20.04+, Debian 11+, Arch, etc.)
 
 ### Do I need special hardware?
-You need a cheap microcontroller (~$4-5):
+You need a cheap microcontroller (~$2-5):
 - Raspberry Pi Pico (recommended)
-- STM32F103 "Blue Pill"
+- STM32F4 "Black Pill" (fastest, v1.5+)
+- ESP32 (wireless, v1.5+)
+- STM32F103 "Blue Pill" (budget)
 
 Plus wires to connect to your NAND chip.
 
 ## Hardware
 
 ### Which microcontroller should I use?
-**Raspberry Pi Pico (RP2040)** is recommended:
-- Faster
-- Better USB support
-- Easier to flash
-- More available
 
-**STM32F103** works but is slower and harder to flash.
+| Platform | Speed | Price | WiFi | Best For |
+|----------|-------|-------|------|----------|
+| **RP2040 Pico** | Medium | ~$4 | ❌ | Beginners |
+| **STM32F4** | Fast | ~$5 | ❌ | Performance |
+| **ESP32** | Medium | ~$4 | ✅ | Wireless |
+| **STM32F1** | Slow | ~$2 | ❌ | Budget |
+
+**Raspberry Pi Pico (RP2040)** is recommended for beginners.
+**STM32F4** is fastest with USB OTG and FSMC.
+**ESP32** enables wireless operation via WiFi/BLE.
 
 ### Can I use Arduino?
 Not currently. Arduino's USB stack isn't suitable for our protocol. We may add support in the future.
@@ -38,10 +44,10 @@ Not currently. Arduino's USB stack isn't suitable for our protocol. We may add s
 Any ONFI-compliant parallel NAND flash with 8-bit data bus. See [Supported Chips](Supported-Chips.md).
 
 ### Can I read eMMC/SD cards?
-No, OpenFlash is for raw NAND flash only. eMMC and SD cards have built-in controllers.
+Yes! eMMC support was added in v1.2. OpenFlash communicates with eMMC chips via SPI mode.
 
 ### Can I read SPI NAND?
-Not yet, but it's on the roadmap.
+Yes! SPI NAND support was added in v1.1. Only 4 wires needed.
 
 ### Do I need to desolder the chip?
 Usually yes, unless:
@@ -70,6 +76,13 @@ OpenFlash detects bad blocks and shows them in analysis. It doesn't automaticall
 - BCH (multi-bit correction)
 
 ## Analysis
+
+### What does the AI analysis do? (v1.3+)
+The AI tab provides intelligent analysis:
+- **Pattern Recognition** - Detects encrypted, compressed, executable, text regions
+- **Anomaly Detection** - Finds bad blocks, bit errors, truncated data
+- **Recovery Suggestions** - Recommends actions with success probability
+- **Chip Recommendations** - Tips for optimal settings (ECC, timing, page size)
 
 ### What filesystems can it detect?
 - SquashFS

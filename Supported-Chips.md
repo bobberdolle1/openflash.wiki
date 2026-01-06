@@ -1,14 +1,40 @@
 # Supported NAND Chips
 
-OpenFlash supports ONFI-compliant NAND flash chips. Below is a list of tested and known-working chips.
+OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, and eMMC flash chips. Below is a list of tested and known-working chips.
+
+## Supported Platforms (v1.5+)
+
+| Platform | Parallel NAND | SPI NAND | eMMC | WiFi |
+|----------|---------------|----------|------|------|
+| RP2040 (Pico) | ✅ GPIO | ✅ SPI0 | ✅ SPI1 | ❌ |
+| STM32F1 (Blue Pill) | ✅ GPIO | ✅ SPI1 | ✅ SPI2 | ❌ |
+| STM32F4 (Black Pill) | ✅ FSMC* | ✅ SPI1 | ✅ SPI2 | ❌ |
+| ESP32 | ✅ GPIO | ✅ VSPI | ✅ VSPI | ✅ |
+
+*FSMC available on STM32F446 only
+
+## Interface Types
+
+OpenFlash supports three types of flash interfaces:
+
+- **Parallel NAND** - Traditional 8-bit parallel interface (ONFI)
+- **SPI NAND** - Serial Peripheral Interface NAND (v1.1+)
+- **eMMC** - Embedded MultiMediaCard via SPI mode (v1.2+)
 
 ## Fully Tested ✅
 
+### Parallel NAND
 | Manufacturer | Model | Capacity | Page Size | Status |
 |--------------|-------|----------|-----------|--------|
 | Samsung | K9F4G08U0D | 512MB | 2KB | ✅ Tested |
 | Samsung | K9F1G08U0D | 128MB | 2KB | ✅ Tested |
 | Hynix | HY27UF084G2B | 512MB | 2KB | ✅ Tested |
+
+### SPI NAND
+| Manufacturer | Model | Capacity | Page Size | Status |
+|--------------|-------|----------|-----------|--------|
+| GigaDevice | GD5F1GQ4UBxIG | 128MB | 2KB | ✅ Tested |
+| Winbond | W25N01GV | 128MB | 2KB | ✅ Tested |
 
 ## Database (Auto-Detection)
 
@@ -69,6 +95,55 @@ These chips are in our database and should work automatically:
 | GD9FU1G8F2A | 128MB | 2KB | 64 | C8 F1 80 1D |
 | GD9FS2G8F2A | 256MB | 2KB | 64 | C8 DA 90 95 |
 
+---
+
+## SPI NAND Database (v1.1+)
+
+SPI NAND chips use a different interface and command set. OpenFlash v1.1+ supports the following SPI NAND chips:
+
+### GigaDevice SPI NAND
+| Model | Capacity | Page | QSPI | ECC | ID |
+|-------|----------|------|------|-----|-----|
+| GD5F1GQ4UBxIG | 128MB | 2KB | ✅ | ✅ | C8 D1 |
+| GD5F2GQ4UBxIG | 256MB | 2KB | ✅ | ✅ | C8 D2 |
+| GD5F4GQ4UBxIG | 512MB | 4KB | ✅ | ✅ | C8 D4 |
+| GD5F1GQ5UExxG | 128MB | 2KB | ✅ | ✅ | C8 51 |
+
+### Winbond SPI NAND
+| Model | Capacity | Page | QSPI | ECC | ID |
+|-------|----------|------|------|-----|-----|
+| W25N01GV | 128MB | 2KB | ✅ | ✅ | EF AA 21 |
+| W25N02KV | 256MB | 2KB | ✅ | ✅ | EF AA 22 |
+| W25N04KV | 512MB | 2KB | ✅ | ✅ | EF AA 23 |
+| W25N01JW | 128MB | 2KB | ✅ | ✅ | EF BC 21 |
+
+### Macronix SPI NAND
+| Model | Capacity | Page | QSPI | ECC | ID |
+|-------|----------|------|------|-----|-----|
+| MX35LF1GE4AB | 128MB | 2KB | ✅ | ✅ | C2 12 |
+| MX35LF2GE4AB | 256MB | 2KB | ✅ | ✅ | C2 22 |
+| MX35LF4GE4AD | 512MB | 4KB | ✅ | ✅ | C2 37 |
+
+### Micron SPI NAND
+| Model | Capacity | Page | QSPI | ECC | ID |
+|-------|----------|------|------|-----|-----|
+| MT29F1G01ABAFD | 128MB | 2KB | ✅ | ✅ | 2C 14 |
+| MT29F2G01ABAGD | 256MB | 2KB | ✅ | ✅ | 2C 24 |
+| MT29F4G01ABAFD | 512MB | 4KB | ✅ | ✅ | 2C 34 |
+
+### Toshiba/Kioxia SPI NAND
+| Model | Capacity | Page | QSPI | ECC | ID |
+|-------|----------|------|------|-----|-----|
+| TC58CVG0S3HRAIG | 128MB | 2KB | ✅ | ✅ | 98 C2 |
+| TC58CVG1S3HRAIG | 256MB | 2KB | ✅ | ✅ | 98 CB |
+| TC58CVG2S0HRAIG | 512MB | 4KB | ✅ | ✅ | 98 CD |
+
+### XTX SPI NAND
+| Model | Capacity | Page | QSPI | ECC | ID |
+|-------|----------|------|------|-----|-----|
+| XT26G01A | 128MB | 2KB | ✅ | ✅ | 0B E1 |
+| XT26G02A | 256MB | 2KB | ✅ | ✅ | 0B E2 |
+
 ## Unknown Chips
 
 If your chip isn't recognized:
@@ -91,6 +166,7 @@ To add a chip to the database:
 
 ## Manufacturer ID Reference
 
+### Parallel NAND
 | ID | Manufacturer |
 |----|--------------|
 | 0x01 | AMD/Spansion |
@@ -103,3 +179,62 @@ To add a chip to the database:
 | 0xC8 | GigaDevice |
 | 0xEC | Samsung |
 | 0xEF | Winbond |
+
+### SPI NAND
+| ID | Manufacturer |
+|----|--------------|
+| 0x0B | XTX |
+| 0x2C | Micron |
+| 0x98 | Toshiba/Kioxia |
+| 0xA1 | Fudan Micro |
+| 0xC2 | Macronix |
+| 0xC8 | GigaDevice |
+| 0xCD | Zetta |
+| 0xE5 | Dosilicon |
+| 0xEF | Winbond |
+
+---
+
+## eMMC Database (v1.2+)
+
+eMMC chips use MMC protocol over SPI interface. OpenFlash v1.2+ supports the following eMMC chips:
+
+### Samsung eMMC
+| Model | Capacity | HS200 | HS400 | Boot | MID |
+|-------|----------|-------|-------|------|-----|
+| KLMBG4JETD-B041 | 32GB | ✅ | ✅ | ✅ | 0x15 |
+| KLMAG1JETD-B041 | 16GB | ✅ | ❌ | ✅ | 0x15 |
+
+### Micron eMMC
+| Model | Capacity | HS200 | HS400 | Boot | MID |
+|-------|----------|-------|-------|------|-----|
+| MTFC4GACAJCN | 4GB | ❌ | ❌ | ✅ | 0x13/0xFE |
+| MTFC8GACAAAM | 8GB | ✅ | ❌ | ✅ | 0x13/0xFE |
+
+### SanDisk eMMC
+| Model | Capacity | HS200 | HS400 | Boot | MID |
+|-------|----------|-------|-------|------|-----|
+| SDINBDG4-32G | 32GB | ✅ | ✅ | ✅ | 0x02/0x45 |
+
+### Toshiba eMMC
+| Model | Capacity | HS200 | HS400 | Boot | MID |
+|-------|----------|-------|-------|------|-----|
+| THGBMJG6C1LBAIL | 8GB | ✅ | ❌ | ✅ | 0x11 |
+
+### Kingston eMMC
+| Model | Capacity | HS200 | HS400 | Boot | MID |
+|-------|----------|-------|-------|------|-----|
+| EMMC04G-M627 | 4GB | ❌ | ❌ | ✅ | 0x70 |
+
+### eMMC Manufacturer ID Reference
+| MID | Manufacturer |
+|-----|--------------|
+| 0x02 | SanDisk |
+| 0x11 | Toshiba |
+| 0x13 | Micron |
+| 0x15 | Samsung |
+| 0x45 | SanDisk |
+| 0x70 | Kingston |
+| 0x88 | Foresee |
+| 0x90 | Hynix |
+| 0xFE | Micron |

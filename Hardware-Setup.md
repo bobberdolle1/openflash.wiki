@@ -1,6 +1,28 @@
 # Hardware Setup
 
-## NAND Flash Pinout
+OpenFlash supports multiple microcontroller platforms and flash interfaces:
+
+## Supported Platforms
+
+| Platform | USB | WiFi | Speed | Cost | Notes |
+|----------|-----|------|-------|------|-------|
+| RP2040 (Pico) | ✅ | ❌ | Medium | ~$4 | Best for beginners |
+| STM32F1 (Blue Pill) | ✅ | ❌ | Low | ~$2 | Ultra-budget |
+| STM32F4 (Black Pill) | ✅ | ❌ | High | ~$5 | Best performance |
+| ESP32 | UART/USB | ✅ | Medium | ~$4 | Wireless operation |
+
+## Flash Interfaces
+
+OpenFlash supports three NAND flash interfaces:
+- **Parallel NAND** - Traditional 8-bit parallel interface
+- **SPI NAND** - Serial Peripheral Interface (4-wire SPI)
+- **eMMC** - Embedded MultiMediaCard via SPI mode
+
+---
+
+## Parallel NAND Flash
+
+### TSOP-48 Pinout
 
 Standard TSOP-48 NAND flash pinout:
 
@@ -37,7 +59,7 @@ Standard TSOP-48 NAND flash pinout:
 
 ## Raspberry Pi Pico (RP2040)
 
-### Pinout
+### Parallel NAND Pinout
 
 | NAND Signal | Pico Pin | GPIO |
 |-------------|----------|------|
@@ -58,7 +80,18 @@ Standard TSOP-48 NAND flash pinout:
 | GND         | Pin 3,8  | GND  |
 | VCC (3.3V)  | Pin 36   | 3V3  |
 
-### Wiring Diagram
+### SPI NAND Pinout (v1.1+)
+
+| SPI Signal | Pico Pin | GPIO | Description |
+|------------|----------|------|-------------|
+| MISO (DO)  | Pin 21   | GP16 | Data Out    |
+| CS#        | Pin 22   | GP17 | Chip Select |
+| SCK        | Pin 24   | GP18 | Clock       |
+| MOSI (DI)  | Pin 25   | GP19 | Data In     |
+| GND        | Pin 23   | GND  | Ground      |
+| VCC (3.3V) | Pin 36   | 3V3  | Power       |
+
+### Wiring Diagram (Parallel NAND)
 
 ```
 Raspberry Pi Pico              NAND Flash
@@ -81,6 +114,26 @@ Raspberry Pi Pico              NAND Flash
 │ GND  (Pin 3)  ──┼───────────┼── GND    │
 └─────────────────┘           └──────────┘
 ```
+
+### Wiring Diagram (SPI NAND)
+
+```
+Raspberry Pi Pico              SPI NAND Flash
+┌─────────────────┐           ┌──────────────┐
+│ GP16 (Pin 21) ──┼───────────┼── DO (MISO)  │
+│ GP17 (Pin 22) ──┼───────────┼── CS#        │
+│ GP18 (Pin 24) ──┼───────────┼── CLK        │
+│ GP19 (Pin 25) ──┼───────────┼── DI (MOSI)  │
+│ 3V3  (Pin 36) ──┼───────────┼── VCC        │
+│ GND  (Pin 23) ──┼───────────┼── GND        │
+│                 │           │              │
+│ (Optional QSPI) │           │              │
+│ GP20 (Pin 26) ──┼───────────┼── IO2/WP#    │
+│ GP21 (Pin 27) ──┼───────────┼── IO3/HOLD#  │
+└─────────────────┘           └──────────────┘
+```
+
+**Note**: For Quad SPI (QSPI) mode, connect IO2 and IO3 pins. Standard SPI mode only requires 4 wires.
 
 ## STM32F103 (Blue Pill)
 
@@ -117,6 +170,30 @@ Raspberry Pi Pico              NAND Flash
 - Keep wires short (< 10cm)
 - Use twisted pairs for data lines if possible
 - Ground plane helps reduce noise
+- For SPI NAND: keep clock line short and away from data lines
+
+## SPI NAND Specific Notes
+
+### SPI NAND Package Types
+- **WSON-8** (8-pin, 8x6mm) - Most common
+- **USON-8** (8-pin, 4x4mm) - Smaller variant
+- **TFBGA** (24-ball) - For multi-die packages
+
+### SPI NAND Pinout (WSON-8)
+
+```
+        ┌─────────────┐
+   CS# ─┤ 1       8 ├─ VCC
+    DO ─┤ 2       7 ├─ HOLD#
+   WP# ─┤ 3       6 ├─ CLK
+   GND ─┤ 4       5 ├─ DI
+        └─────────────┘
+```
+
+### SPI Mode
+- SPI NAND uses **Mode 0** (CPOL=0, CPHA=0)
+- Clock idle low, data sampled on rising edge
+- Maximum clock typically 80-133 MHz
 
 ## TSOP-48 Adapter
 
@@ -124,6 +201,88 @@ For easier connections, use a TSOP-48 breakout board:
 - Search "TSOP48 adapter" on AliExpress/eBay
 - Provides easy access to all pins
 - Some include ZIF socket for chip removal
+
+## Next Steps
+
+- [Supported Chips](Supported-Chips.md) - Verify your chip is supported
+- [Getting Started](Getting-Started.md) - Flash firmware and test
+
+
+---
+
+## ESP32 (v1.5+)
+
+The ESP32 series provides WiFi/BLE connectivity for wireless flash operations.
+
+### ESP32 SPI NAND Pinout
+
+| SPI Signal | ESP32 Pin | GPIO | Description |
+|------------|-----------|------|-------------|
+| SCK        | VSPI CLK  | GPIO18 | Clock |
+| MISO (DO)  | VSPI MISO | GPIO19 | Data Out |
+| MOSI (DI)  | VSPI MOSI | GPIO23 | Data In |
+| CS#        | -         | GPIO5  | Chip Select |
+| GND        | GND       | GND    | Ground |
+| VCC (3.3V) | 3.3V      | 3V3    | Power |
+
+### ESP32 Wiring Diagram (SPI NAND)
+
+```
+ESP32                      SPI NAND Flash
+┌─────────────────┐       ┌──────────────┐
+│ GPIO18 (CLK)  ──┼───────┼── CLK        │
+│ GPIO19 (MISO) ──┼───────┼── DO         │
+│ GPIO23 (MOSI) ──┼───────┼── DI         │
+│ GPIO5  (CS)   ──┼───────┼── CS#        │
+│ 3.3V          ──┼───────┼── VCC        │
+│ GND           ──┼───────┼── GND        │
+└─────────────────┘       └──────────────┘
+```
+
+### ESP32 WiFi Mode
+
+1. Flash the ESP32 firmware
+2. Connect to "OpenFlash-XXXX" WiFi AP
+3. Open http://192.168.4.1 in browser
+4. Or configure to connect to your WiFi network
+
+---
+
+## STM32F4 (Black Pill) (v1.5+)
+
+The STM32F4 series offers higher performance with native USB OTG.
+
+### STM32F4 SPI NAND Pinout
+
+| SPI Signal | Black Pill | GPIO | Description |
+|------------|------------|------|-------------|
+| SCK        | PA5        | PA5  | Clock |
+| MISO (DO)  | PA6        | PA6  | Data Out |
+| MOSI (DI)  | PA7        | PA7  | Data In |
+| CS#        | PA4        | PA4  | Chip Select |
+| GND        | GND        | GND  | Ground |
+| VCC (3.3V) | 3.3V       | 3V3  | Power |
+
+### STM32F4 Wiring Diagram (SPI NAND)
+
+```
+STM32F4 (Black Pill)       SPI NAND Flash
+┌─────────────────┐       ┌──────────────┐
+│ PA5  (SCK)    ──┼───────┼── CLK        │
+│ PA6  (MISO)   ──┼───────┼── DO         │
+│ PA7  (MOSI)   ──┼───────┼── DI         │
+│ PA4  (CS)     ──┼───────┼── CS#        │
+│ 3.3V          ──┼───────┼── VCC        │
+│ GND           ──┼───────┼── GND        │
+└─────────────────┘       └──────────────┘
+```
+
+### STM32F4 Advantages
+
+- **Faster**: Up to 180MHz vs 72MHz (STM32F1)
+- **Native USB OTG**: Better USB performance
+- **FSMC**: Hardware parallel NAND controller (F446)
+- **More RAM**: 128KB vs 20KB
 
 ## Next Steps
 

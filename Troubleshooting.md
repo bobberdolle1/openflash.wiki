@@ -173,13 +173,16 @@ Common issues and solutions.
 ### Dump is very slow
 
 **Expected speeds**:
+- STM32F4: ~200KB/s (fastest)
 - RP2040: ~100KB/s
+- ESP32: ~80KB/s
 - STM32F1: ~50KB/s
 
 **If slower**:
 1. Check USB connection (use USB 2.0+ port)
 2. Close other USB-heavy applications
 3. Avoid USB hubs if possible
+4. For ESP32: use USB instead of UART if available
 
 ## Still Having Issues?
 
