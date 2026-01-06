@@ -67,6 +67,37 @@ The new AI tab provides intelligent analysis of your dumps:
    - **Recovery** - Suggested actions with success probability
    - **Tips** - Chip-specific recommendations
 
+## Advanced Write Operations (v1.7+)
+
+OpenFlash v1.7 adds full chip programming capabilities:
+
+### Full Chip Programming
+- Write entire chip with automatic verification
+- Configurable retry count on failures
+- Progress tracking with ETA
+
+### Bad Block Management
+- Automatic detection of factory bad blocks
+- Runtime bad block tracking (erase/program failures)
+- Transparent remapping to spare blocks
+- Bad block table persistence
+
+### Wear Leveling
+- Per-block erase count tracking
+- Remaining chip life estimation
+- Hot/cold block identification
+- Wear distribution statistics
+
+### Incremental Backup
+- Track only changed blocks since last backup
+- Full and incremental backup chains
+- Block-level checksums for change detection
+
+### Chip Cloning
+- Clone between compatible chips
+- Three modes: Exact, Skip Bad Blocks, Wear-Aware
+- Automatic block mapping with bad block handling
+
 ## Flashing Firmware
 
 ### Raspberry Pi Pico (RP2040)
@@ -108,3 +139,118 @@ See [Hardware Setup](Hardware-Setup.md) for detailed pinout diagrams.
 - [Hardware Setup](Hardware-Setup.md) - Wire up your NAND chip
 - [Supported Chips](Supported-Chips.md) - Check if your chip is supported
 - [Troubleshooting](Troubleshooting.md) - Common issues and solutions
+
+## Scripting & Automation (v1.8+)
+
+OpenFlash v1.8 adds powerful scripting and automation capabilities.
+
+### Command-Line Interface (CLI)
+
+Install the CLI tool and use OpenFlash from terminal:
+
+```bash
+# Scan for devices
+openflash scan
+
+# Detect connected chip
+openflash detect
+
+# Read full chip to file
+openflash read -o dump.bin
+
+# Write firmware with verification
+openflash write -i firmware.bin --verify
+
+# AI analysis with report export
+openflash analyze dump.bin -o report.md
+
+# Compare two dumps
+openflash compare old.bin new.bin
+
+# Batch processing
+openflash batch jobs.toml
+
+# List supported chips
+openflash chips --interface spi-nand
+
+# JSON output for scripting
+openflash detect -f json
+```
+
+### Python API (pyopenflash)
+
+Install the Python package:
+
+```bash
+pip install pyopenflash
+```
+
+Use in your scripts:
+
+```python
+import openflash
+
+# Connect to device
+device = openflash.connect()
+
+# Detect chip
+chip = device.detect()
+print(f"Found: {chip.manufacturer} {chip.model} ({chip.capacity // 1024 // 1024}MB)")
+
+# Read full dump
+dump = device.read_full()
+dump.save("dump.bin")
+
+# AI analysis
+analysis = openflash.ai.analyze(dump)
+print(f"Quality: {analysis.quality_score:.0%}")
+print(f"Patterns found: {len(analysis.patterns)}")
+
+# Export report
+analysis.export_report("report.md")
+
+# Batch processing
+batch = openflash.Batch()
+read_id = batch.add_read("Read chip", "dump.bin")
+analyze_id = batch.add_analyze("Analyze", read_id)
+batch.add_report("Report", "report.md", analyze_id)
+results = batch.run(device)
+```
+
+### Batch Processing
+
+Create a TOML file for batch jobs:
+
+```toml
+# jobs.toml
+[[jobs]]
+name = "Read chip"
+type = "read"
+output = "dump.bin"
+
+[[jobs]]
+name = "Analyze dump"
+type = "analyze"
+depends_on = ["Read chip"]
+
+[[jobs]]
+name = "Export report"
+type = "report"
+output = "report.md"
+depends_on = ["Analyze dump"]
+```
+
+Run with: `openflash batch jobs.toml`
+
+### CI/CD Integration
+
+Use OpenFlash in your CI pipelines:
+
+```yaml
+# GitHub Actions example
+- name: Flash firmware
+  run: |
+    openflash write -i firmware.bin --verify
+    openflash read -o verify.bin
+    openflash compare firmware.bin verify.bin
+```
