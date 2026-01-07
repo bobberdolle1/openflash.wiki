@@ -4,14 +4,18 @@ OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, SPI NOR, and eMMC f
 
 **v2.2.0 Update:** Significantly expanded chip database with 150+ new chips across all flash types.
 
-## Supported Platforms (v2.2+)
+## Supported Platforms (v2.3+)
 
-| Platform | Parallel NAND | SPI NAND | SPI NOR | eMMC | UFS | WiFi |
-|----------|---------------|----------|---------|------|-----|------|
-| RP2040 (Pico) | ✅ GPIO | ✅ SPI0 | ✅ SPI0 | ✅ SPI1 | ❌ | ❌ |
-| STM32F1 (Blue Pill) | ✅ GPIO | ✅ SPI1 | ✅ SPI1 | ✅ SPI2 | ❌ | ❌ |
-| STM32F4 (Black Pill) | ✅ FSMC* | ✅ SPI1 | ✅ SPI1 | ✅ SPI2 | ❌ | ❌ |
-| ESP32 | ✅ GPIO | ✅ VSPI | ✅ VSPI | ✅ VSPI | ❌ | ✅ |
+| Platform | Parallel NAND | SPI NAND | SPI NOR | eMMC | UFS | WiFi | Notes |
+|----------|---------------|----------|---------|------|-----|------|-------|
+| RP2040 (Pico) | ✅ GPIO | ✅ SPI0 | ✅ SPI0 | ✅ SPI1 | ❌ | ❌ | Best for beginners |
+| RP2350 (Pico 2) | ✅ PIO | ✅ SPI0 | ✅ SPI0 | ✅ SPI1 | ❌ | ❌ | NV-DDR support |
+| STM32F1 (Blue Pill) | ✅ GPIO | ✅ SPI1 | ✅ SPI1 | ✅ SPI2 | ❌ | ❌ | Budget option |
+| STM32F4 (Black Pill) | ✅ FSMC* | ✅ SPI1 | ✅ SPI1 | ✅ SPI2 | ❌ | ❌ | Fast MCU |
+| STM32H747 (Arduino GIGA) | ✅ FMC | ✅ SPI | ✅ SPI | ✅ SDMMC | ✅ | ✅ | Enterprise |
+| ESP32 | ✅ GPIO | ✅ VSPI | ✅ VSPI | ✅ VSPI | ❌ | ✅ | Wireless |
+| Raspberry Pi (SBC) | ✅ GPIO | ✅ SPI0 | ✅ SPI0 | ✅ SPI0 | ❌ | ✅ | Linux GPIO |
+| Orange Pi (SBC) | ✅ GPIO | ✅ SPI | ✅ SPI | ✅ SPI | ❌ | ✅ | Budget SBC |
 
 *FSMC available on STM32F446 only
 

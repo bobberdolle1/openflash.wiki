@@ -146,6 +146,13 @@ Common issues and solutions.
 3. Try different USB port
 4. Check USB cable
 
+### Pico 2 (RP2350) bootloader issues
+
+**Solutions**:
+1. Same as Pico - hold BOOTSEL before connecting
+2. Ensure using RP2350-specific .uf2 file
+3. Check that drive shows as "RP2350" not "RPI-RP2"
+
 ### STM32 won't flash
 
 **Solutions**:
@@ -153,6 +160,14 @@ Common issues and solutions.
 2. Reset board
 3. Flash via ST-Link or serial
 4. Set BOOT0 back to 0
+
+### Arduino GIGA won't flash
+
+**Solutions**:
+1. Double-tap reset button to enter bootloader
+2. Use DFU mode: hold BOOT0, press reset
+3. Flash via probe-rs or dfu-util
+4. Check USB cable supports data transfer
 
 ### Firmware crashes / resets
 
@@ -173,7 +188,11 @@ Common issues and solutions.
 ### Dump is very slow
 
 **Expected speeds**:
-- STM32F4: ~200KB/s (fastest)
+- Arduino GIGA (FMC): ~500KB/s (fastest)
+- Raspberry Pi 4/5: ~400KB/s
+- STM32F4: ~200KB/s
+- Orange Pi: ~150KB/s
+- RP2350: ~150KB/s
 - RP2040: ~100KB/s
 - ESP32: ~80KB/s
 - STM32F1: ~50KB/s
@@ -183,6 +202,49 @@ Common issues and solutions.
 2. Close other USB-heavy applications
 3. Avoid USB hubs if possible
 4. For ESP32: use USB instead of UART if available
+5. For SBCs: ensure network connection is stable
+
+## SBC-Specific Issues (v2.3+)
+
+### Raspberry Pi GPIO not working
+
+**Symptoms**: Permission denied or GPIO errors
+
+**Solutions**:
+1. Run with sudo: `sudo openflash-gpio`
+2. Add user to gpio group: `sudo usermod -aG gpio $USER`
+3. Check /dev/gpiomem permissions
+4. For Pi 5: ensure libgpiod is installed
+
+### Orange Pi GPIO errors
+
+**Symptoms**: Failed to map memory or GPIO access denied
+
+**Solutions**:
+1. Run with sudo (required for /dev/mem access)
+2. Check SoC compatibility (Allwinner H616/H618 or Rockchip)
+3. Verify correct GPIO pin mapping for your board model
+
+### Network device won't connect
+
+**Symptoms**: "Connection refused" or timeout
+
+**Solutions**:
+1. Verify SBC daemon is running: `ps aux | grep openflash`
+2. Check firewall: `sudo ufw allow 5000`
+3. Verify IP address and port
+4. Try Unix socket for local connections
+5. Check network connectivity: `ping <sbc-ip>`
+
+### SBC daemon crashes
+
+**Symptoms**: Daemon exits unexpectedly
+
+**Solutions**:
+1. Check logs: `journalctl -u openflash-gpio`
+2. Verify GPIO permissions
+3. Ensure no other process is using GPIO pins
+4. Update to latest firmware version
 
 ## Still Having Issues?
 

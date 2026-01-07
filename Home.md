@@ -19,35 +19,42 @@ OpenFlash is an open-source toolkit for reading, writing, and analyzing NAND fla
 3. **Core Library** - Shared logic for ECC, chip detection, and analysis
 4. **AI Engine** (v1.3+) - Intelligent pattern recognition and data recovery
 
-## Supported Platforms (v1.5+)
+## Supported Platforms (v2.3+)
 
-| Platform | Price | Speed | WiFi | USB |
-|----------|-------|-------|------|-----|
-| RP2040 (Pico) | ~$4 | Medium | ❌ | CDC |
-| STM32F4 (Black Pill) | ~$5 | Fast | ❌ | OTG |
-| ESP32 | ~$4 | Medium | ✅ | UART* |
-| STM32F1 (Blue Pill) | ~$2 | Slow | ❌ | CDC |
+| Platform | Price | Speed | WiFi | USB | Notes |
+|----------|-------|-------|------|-----|-------|
+| RP2040 (Pico) | ~$4 | Medium | ❌ | CDC | Best for beginners |
+| RP2350 (Pico 2) | ~$5 | High | ❌ | CDC | NV-DDR support |
+| STM32F4 (Black Pill) | ~$5 | Fast | ❌ | OTG | FSMC hardware |
+| STM32H747 (Arduino GIGA) | ~$60 | Very High | ✅ | HS | Enterprise, FMC |
+| ESP32 | ~$4 | Medium | ✅ | UART* | Wireless operation |
+| STM32F1 (Blue Pill) | ~$2 | Slow | ❌ | CDC | Ultra-budget |
+| Raspberry Pi (SBC) | ~$35-75 | Very High | ✅ | N/A | Linux GPIO, headless |
+| Orange Pi (SBC) | ~$15-50 | High | ✅ | N/A | Budget SBC |
 
 *ESP32-S2/S3/C3 have native USB
 
 ## Key Features
 
-- **Multi-interface support** - Parallel NAND, SPI NAND, eMMC
-- **Multi-platform** - RP2040, STM32F1, STM32F4, ESP32
-- **WiFi operation** - Wireless dumping with ESP32 (v1.5+)
+- **Multi-interface support** - Parallel NAND, SPI NAND, SPI NOR, eMMC, UFS
+- **9 platforms** - RP2040, RP2350, STM32F1, STM32F4, STM32H747, ESP32, Raspberry Pi, Orange Pi
+- **WiFi operation** - Wireless dumping with ESP32, Arduino GIGA, or SBCs
+- **Network devices** - Connect to SBC programmers via TCP/Unix socket
 - **AI-powered analysis** - Pattern detection, anomaly detection, recovery suggestions
 - **ECC correction** - Hamming, BCH-4/8/16 for bit error recovery
 - **Filesystem detection** - SquashFS, UBIFS, JFFS2, U-Boot, compression formats
+- **NV-DDR support** - High-speed NAND with RP2350 (v2.3+)
 
 ## Philosophy
 
 > "Cheap hardware, premium software"
 
 All complex logic runs on your computer, not the microcontroller. This means:
-- ✅ Cheap hardware (~$5 for a Raspberry Pi Pico)
+- ✅ Cheap hardware (~$4-5 for a Raspberry Pi Pico)
 - ✅ Easy firmware updates
 - ✅ Powerful analysis tools
 - ✅ Cross-platform support
+- ✅ Use what you have (MCU, SBC, or Arduino)
 
 ## Use Cases
 

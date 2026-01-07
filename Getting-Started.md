@@ -9,10 +9,18 @@ This guide will help you get OpenFlash up and running.
 - No additional drivers needed (uses native USB)
 
 ### Hardware (choose one)
-- **Raspberry Pi Pico** (RP2040) - Recommended, ~$4
-- **STM32F4 Black Pill** (STM32F411) - Fastest, ~$5 (v1.5+)
+
+**Microcontrollers:**
+- **Raspberry Pi Pico** (RP2040) - Recommended for beginners, ~$4
+- **Raspberry Pi Pico 2** (RP2350) - Enhanced performance, NV-DDR support, ~$5 (v2.3+)
+- **STM32F4 Black Pill** (STM32F411) - Fastest MCU, ~$5 (v1.5+)
+- **Arduino GIGA R1 WiFi** (STM32H747) - Enterprise features, WiFi, ~$60 (v2.3+)
 - **ESP32** - Wireless operation, ~$4 (v1.5+)
 - **STM32F1 Blue Pill** (STM32F103) - Budget option, ~$2
+
+**Single Board Computers (v2.3+):**
+- **Raspberry Pi 3B+/4/5/Zero 2W** - Linux GPIO, headless server, ~$35-75
+- **Orange Pi Zero 3/5** - Budget SBC option, ~$15-50
 
 ### Flash Memory (supported types)
 - **Parallel NAND** - Any ONFI-compliant chip, 8-bit data bus, 3.3V
@@ -50,10 +58,11 @@ OpenFlash includes a mock device for testing:
 
 1. Launch OpenFlash
 2. Click **"Mock"** button
-3. Click **"Scan"** - you'll see "OpenFlash Mock Device"
-4. Click **"Connect"**
-5. Click **"Dump NAND"**
-6. Explore the tabs: Hex View, Bitmap, Analysis, **AI**
+3. Select platform to simulate (RP2040, RP2350, STM32F4, Arduino GIGA, etc.)
+4. Click **"Scan"** - you'll see "OpenFlash Mock Device"
+5. Click **"Connect"**
+6. Click **"Dump NAND"**
+7. Explore the tabs: Hex View, Bitmap, Analysis, **AI**
 
 ## AI Analysis (v1.3+)
 
@@ -130,11 +139,91 @@ OpenFlash v1.7 adds full chip programming capabilities:
 2. Use ST-Link or USB-Serial adapter
 3. Flash using `st-flash` or STM32CubeProgrammer
 
-## Wiring
+### Raspberry Pi Pico 2 (RP2350) — v2.3+
 
-See [Hardware Setup](Hardware-Setup.md) for detailed pinout diagrams.
+1. Download `openflash-rp2350.uf2` from Releases
+2. Hold BOOTSEL button on Pico 2
+3. Connect USB while holding button
+4. Pico 2 appears as USB drive
+5. Copy `.uf2` file to the drive
+6. Pico 2 reboots automatically
 
-## Next Steps
+### Arduino GIGA R1 WiFi (STM32H747) — v2.3+
+
+1. Download `openflash-arduino-giga.bin` from Releases
+2. Flash using one of:
+   - **DFU**: Hold BOOT0, connect USB, use `dfu-util`
+   - **probe-rs**: `probe-rs run --chip STM32H747XIHx`
+   - **Arduino IDE**: Upload via USB (requires bootloader)
+3. For WiFi mode: configure via USB serial or connect to "OpenFlash-GIGA" AP
+
+### Raspberry Pi SBC — v2.3+
+
+No firmware flashing needed - runs as Linux daemon:
+
+```bash
+# Install from crates.io
+cargo install openflash-firmware-raspberry-pi
+
+# Or build from source
+cd openflash/firmware/raspberry_pi
+cargo build --release
+
+# Run as daemon (requires root for GPIO)
+sudo ./target/release/openflash-gpio
+
+# The daemon listens on Unix socket /tmp/openflash.sock
+# Or TCP port 5000 for network access
+```
+
+### Orange Pi — v2.3+
+
+Similar to Raspberry Pi:
+
+```bash
+# Install from crates.io
+cargo install openflash-firmware-orange-pi
+
+# Or build from source
+cd openflash/firmware/orange_pi
+cargo build --release
+
+# Run as daemon (requires root for /dev/mem)
+sudo ./target/release/openflash-gpio
+```
+
+## Network Devices (v2.3+)
+
+Connect to SBC-based programmers (Raspberry Pi, Orange Pi) over the network:
+
+### Adding Network Device
+
+1. Click **"Add Network Device"** button
+2. Enter connection details:
+   - **Name**: Friendly name (e.g., "Lab Pi 4")
+   - **Address**: IP address or hostname
+   - **Port**: Default 5000 for TCP
+3. Click **"Add"**
+4. Device appears in device list with network icon
+
+### Connection Types
+
+- **TCP**: `tcp://192.168.1.100:5000` - Standard network connection
+- **Unix Socket**: `unix:///tmp/openflash.sock` - Local connection on same machine
+
+### SBC Setup
+
+On your Raspberry Pi or Orange Pi:
+
+```bash
+# Start daemon with network access
+sudo openflash-gpio --tcp 0.0.0.0:5000
+
+# Or Unix socket only (more secure)
+sudo openflash-gpio --socket /tmp/openflash.sock
+```
+
+
 
 - [Hardware Setup](Hardware-Setup.md) - Wire up your NAND chip
 - [Supported Chips](Supported-Chips.md) - Check if your chip is supported

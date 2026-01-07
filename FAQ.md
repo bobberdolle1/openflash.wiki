@@ -14,11 +14,18 @@ Yes! OpenFlash is 100% free and open-source under the MIT license.
 - Linux (Ubuntu 20.04+, Debian 11+, Arch, etc.)
 
 ### Do I need special hardware?
-You need a cheap microcontroller (~$2-5):
-- Raspberry Pi Pico (recommended)
-- STM32F4 "Black Pill" (fastest, v1.5+)
+You need a cheap microcontroller (~$2-60) or single board computer:
+
+**Microcontrollers:**
+- Raspberry Pi Pico / Pico 2 (recommended)
+- STM32F4 "Black Pill" (fastest MCU, v1.5+)
+- Arduino GIGA R1 WiFi (enterprise, v2.3+)
 - ESP32 (wireless, v1.5+)
 - STM32F103 "Blue Pill" (budget)
+
+**Single Board Computers (v2.3+):**
+- Raspberry Pi 3B+/4/5/Zero 2W
+- Orange Pi Zero 3/5
 
 Plus wires to connect to your NAND chip.
 
@@ -29,16 +36,25 @@ Plus wires to connect to your NAND chip.
 | Platform | Speed | Price | WiFi | Best For |
 |----------|-------|-------|------|----------|
 | **RP2040 Pico** | Medium | ~$4 | ❌ | Beginners |
-| **STM32F4** | Fast | ~$5 | ❌ | Performance |
+| **RP2350 Pico 2** | High | ~$5 | ❌ | NV-DDR NAND |
+| **STM32F4** | Fast | ~$5 | ❌ | MCU Performance |
+| **Arduino GIGA** | Very High | ~$60 | ✅ | Enterprise |
 | **ESP32** | Medium | ~$4 | ✅ | Wireless |
 | **STM32F1** | Slow | ~$2 | ❌ | Budget |
+| **Raspberry Pi** | Very High | ~$35-75 | ✅ | Headless/Server |
+| **Orange Pi** | High | ~$15-50 | ✅ | Budget SBC |
 
 **Raspberry Pi Pico (RP2040)** is recommended for beginners.
-**STM32F4** is fastest with USB OTG and FSMC.
+**Raspberry Pi Pico 2 (RP2350)** for high-speed NV-DDR NAND.
+**STM32F4** is fastest MCU with USB OTG and FSMC.
+**Arduino GIGA** for enterprise with FMC, HS USB, WiFi.
 **ESP32** enables wireless operation via WiFi/BLE.
+**Raspberry Pi/Orange Pi SBC** for headless server or high-speed operations.
 
 ### Can I use Arduino?
-Not currently. Arduino's USB stack isn't suitable for our protocol. We may add support in the future.
+Yes! Arduino GIGA R1 WiFi is supported in v2.3+. It's the most powerful platform with STM32H747 dual-core, FMC hardware NAND controller, and WiFi/BLE.
+
+Classic 8-bit Arduinos (Uno, Nano) are not supported due to limited RAM and speed.
 
 ### What NAND chips are supported?
 Any ONFI-compliant parallel NAND flash with 8-bit data bus. See [Supported Chips](Supported-Chips.md).
