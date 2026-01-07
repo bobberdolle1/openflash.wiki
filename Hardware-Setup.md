@@ -12,8 +12,11 @@ OpenFlash supports multiple microcontroller platforms and flash interfaces:
 | STM32F4 (Black Pill) | ✅ | ❌ | High | ~$5 | Best MCU performance |
 | STM32H747 (Arduino GIGA) | ✅ | ✅ | Very High | ~$60 | Enterprise features |
 | ESP32 | UART/USB | ✅ | Medium | ~$4 | Wireless operation |
+| Teensy 4.0 | ✅ HS | ❌ | **Fastest** | ~$20 | USB 480Mbps! ⚡ |
+| Teensy 4.1 | ✅ HS | ❌ | **Fastest** | ~$27 | + SD card slot ⚡ |
 | Raspberry Pi (SBC) | N/A | ✅ | Very High | ~$35-75 | Linux GPIO, headless |
 | Orange Pi (SBC) | N/A | ✅ | High | ~$15-50 | Budget SBC option |
+| Banana Pi (SBC) | N/A | ✅ | High | ~$15-35 | RPi alternative 🍌 |
 
 ## Flash Interfaces
 
@@ -482,6 +485,168 @@ sudo openflash-gpio
 - GPIO libraries vary by SoC (Allwinner vs Rockchip)
 - Memory-mapped GPIO requires root access
 - SPI via /dev/spidev is more portable
+
+---
+
+## Teensy 4.0/4.1 (v2.3.5+) ⚡
+
+The Teensy 4.x series offers USB High Speed (480 Mbit/s) for dramatically faster transfers.
+
+### Teensy 4.x Specifications
+
+| Feature | Teensy 4.0 | Teensy 4.1 |
+|---------|------------|------------|
+| MCU | NXP i.MX RT1062 | NXP i.MX RT1062 |
+| Speed | 600 MHz Cortex-M7 | 600 MHz Cortex-M7 |
+| RAM | 1MB | 1MB |
+| Flash | 2MB | 8MB |
+| USB | High Speed 480Mbps | High Speed 480Mbps |
+| SD Card | ❌ | ✅ Built-in slot |
+| Ethernet | ❌ | ✅ (with adapter) |
+| Price | ~$20 | ~$27 |
+
+### Why Teensy 4.x?
+
+- **10-20x faster transfers**: USB HS vs USB FS (480 vs 12 Mbit/s)
+- **1GB dump in 3-5 minutes** instead of 45 minutes!
+- **600 MHz CPU**: Soft ECC (BCH-16/24) on-the-fly without speed loss
+- **FlexIO**: Programmable I/O for precise NV-DDR timing
+- **Logic analyzer mode**: Debug unknown chips at 24 MHz sample rate
+- **Teensy 4.1 SD card**: Autonomous operation without PC
+
+### Teensy 4.x SPI NAND Pinout
+
+| SPI Signal | Teensy Pin | Description |
+|------------|------------|-------------|
+| SCK        | Pin 13     | Clock       |
+| MISO (DO)  | Pin 12     | Data Out    |
+| MOSI (DI)  | Pin 11     | Data In     |
+| CS#        | Pin 10     | Chip Select |
+| GND        | GND        | Ground      |
+| VCC (3.3V) | 3.3V       | Power       |
+
+### Teensy 4.x Parallel NAND Pinout
+
+| NAND Signal | Teensy Pin | Description |
+|-------------|------------|-------------|
+| D0-D7       | Pin 2-9    | Data Bus    |
+| CLE         | Pin 10     | Command Latch |
+| ALE         | Pin 11     | Address Latch |
+| WE#         | Pin 12     | Write Enable |
+| RE#         | Pin 24     | Read Enable |
+| CE#         | Pin 25     | Chip Enable |
+| R/B#        | Pin 26     | Ready/Busy (input) |
+
+### Teensy 4.x Wiring Diagram (SPI)
+
+```
+Teensy 4.0/4.1              SPI NAND Flash
+┌─────────────────┐        ┌──────────────┐
+│ Pin 13 (SCK)  ──┼────────┼── CLK        │
+│ Pin 12 (MISO) ──┼────────┼── DO         │
+│ Pin 11 (MOSI) ──┼────────┼── DI         │
+│ Pin 10 (CS)   ──┼────────┼── CS#        │
+│ 3.3V          ──┼────────┼── VCC        │
+│ GND           ──┼────────┼── GND        │
+└─────────────────┘        └──────────────┘
+```
+
+### Teensy 4.1 SD Card Mode
+
+Teensy 4.1 can operate autonomously:
+1. Insert SD card
+2. Press button to start dump
+3. Dump saved directly to SD card
+4. No PC required!
+
+### Flashing Teensy Firmware
+
+```bash
+# Build firmware
+cd openflash/firmware/teensy4
+cargo build --release --target thumbv7em-none-eabihf --features teensy41
+
+# Flash via Teensy Loader
+teensy_loader_cli --mcu=TEENSY41 -w target/thumbv7em-none-eabihf/release/openflash-firmware-teensy4.hex
+
+# Or use Teensy Loader GUI (press button on Teensy)
+```
+
+---
+
+## Banana Pi (v2.3.5+) 🍌
+
+Budget SBC alternative to Raspberry Pi and Orange Pi.
+
+### Supported Models
+
+| Model | SoC | Architecture | GPIO | Cost | Notes |
+|-------|-----|--------------|------|------|-------|
+| M2 Zero | Allwinner H3 | ARM Cortex-A7 | 40-pin | ~$15 | RPi Zero form factor |
+| M4 Berry | Allwinner H618 | ARM Cortex-A53 | 40-pin | ~$25 | RPi 4 alternative |
+| BPI-F3 | SpacemiT K1 | RISC-V | 40-pin | ~$35 | RISC-V enthusiast! |
+
+### Banana Pi Advantages
+
+- **Lower cost** than Raspberry Pi
+- **Better availability** in some regions
+- **RISC-V option** (BPI-F3) for enthusiasts
+- **Hardware SPI** for fast SPI NAND/NOR operations
+
+### Banana Pi Limitations
+
+- **Parallel NAND not recommended**: Linux timing constraints
+- **Best for SPI interfaces**: SPI NAND, SPI NOR, eMMC
+- **Requires root** for GPIO access
+
+### Banana Pi SPI Pinout
+
+| SPI Signal | BPi Pin | GPIO | Description |
+|------------|---------|------|-------------|
+| MISO       | Pin 21  | PA16 | Data Out    |
+| MOSI       | Pin 19  | PA15 | Data In     |
+| SCK        | Pin 23  | PA14 | Clock       |
+| CS#        | Pin 24  | PA13 | Chip Select |
+| GND        | Pin 6   | GND  | Ground      |
+| VCC (3.3V) | Pin 1   | 3V3  | Power       |
+
+### Banana Pi Wiring Diagram (SPI)
+
+```
+Banana Pi                   SPI NAND Flash
+┌─────────────────┐        ┌──────────────┐
+│ PA16 (Pin 21) ──┼────────┼── DO (MISO)  │
+│ PA15 (Pin 19) ──┼────────┼── DI (MOSI)  │
+│ PA14 (Pin 23) ──┼────────┼── CLK        │
+│ PA13 (Pin 24) ──┼────────┼── CS#        │
+│ 3.3V (Pin 1)  ──┼────────┼── VCC        │
+│ GND  (Pin 6)  ──┼────────┼── GND        │
+└─────────────────┘        └──────────────┘
+```
+
+### Running on Banana Pi
+
+```bash
+# Build driver
+cd openflash/firmware/banana_pi
+cargo build --release
+
+# Run as daemon (requires root)
+sudo ./target/release/openflash-gpio
+
+# For remote access
+sudo ./target/release/openflash-gpio --tcp 0.0.0.0:5000
+
+# Connect from desktop app via network
+```
+
+### Banana Pi BPI-F3 (RISC-V)
+
+The BPI-F3 uses SpacemiT K1 RISC-V SoC:
+- First RISC-V board supported by OpenFlash!
+- GPIO access via /dev/mem or libgpiod
+- SPI via /dev/spidev0.0
+- Great for RISC-V enthusiasts
 
 ## Next Steps
 

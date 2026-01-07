@@ -15,12 +15,14 @@ This guide will help you get OpenFlash up and running.
 - **Raspberry Pi Pico 2** (RP2350) - Enhanced performance, NV-DDR support, ~$5 (v2.3+)
 - **STM32F4 Black Pill** (STM32F411) - Fastest MCU, ~$5 (v1.5+)
 - **Arduino GIGA R1 WiFi** (STM32H747) - Enterprise features, WiFi, ~$60 (v2.3+)
+- **Teensy 4.0/4.1** (NXP i.MX RT1062) - USB High Speed 480Mbps! ~$20-30 (v2.3.5+) ⚡
 - **ESP32** - Wireless operation, ~$4 (v1.5+)
 - **STM32F1 Blue Pill** (STM32F103) - Budget option, ~$2
 
 **Single Board Computers (v2.3+):**
 - **Raspberry Pi 3B+/4/5/Zero 2W** - Linux GPIO, headless server, ~$35-75
 - **Orange Pi Zero 3/5** - Budget SBC option, ~$15-50
+- **Banana Pi M2 Zero/M4 Berry/BPI-F3** - RPi alternative, RISC-V option! ~$15-35 (v2.3.5+) 🍌
 
 ### Flash Memory (supported types)
 - **Parallel NAND** - Any ONFI-compliant chip, 8-bit data bus, 3.3V
@@ -192,15 +194,60 @@ cargo build --release
 sudo ./target/release/openflash-gpio
 ```
 
+### Teensy 4.0/4.1 — v2.3.5+ ⚡
+
+The fastest option with USB High Speed (480 Mbit/s):
+
+1. Download `openflash-teensy4.hex` from Releases
+2. Install Teensy Loader from PJRC website
+3. Press button on Teensy to enter bootloader
+4. Use Teensy Loader to flash the firmware
+
+Or via command line:
+```bash
+# Build firmware
+cd openflash/firmware/teensy4
+cargo build --release --target thumbv7em-none-eabihf --features teensy41
+
+# Flash via teensy_loader_cli
+teensy_loader_cli --mcu=TEENSY41 -w target/thumbv7em-none-eabihf/release/openflash-firmware-teensy4.hex
+```
+
+**Why Teensy 4.x?**
+- 10-20x faster transfers (USB HS 480Mbps vs USB FS 12Mbps)
+- 1GB dump in 3-5 minutes instead of 45 minutes!
+- Teensy 4.1: SD card slot for autonomous operation
+
+### Banana Pi — v2.3.5+ 🍌
+
+Similar to Raspberry Pi and Orange Pi:
+
+```bash
+# Build from source
+cd openflash/firmware/banana_pi
+cargo build --release
+
+# Run as daemon (requires root)
+sudo ./target/release/openflash-gpio
+
+# For network access
+sudo ./target/release/openflash-gpio --tcp 0.0.0.0:5000
+```
+
+Supported boards:
+- **M2 Zero** (Allwinner H3) - RPi Zero form factor
+- **M4 Berry** (Allwinner H618) - RPi 4 alternative
+- **BPI-F3** (SpacemiT K1) - RISC-V architecture!
+
 ## Network Devices (v2.3+)
 
-Connect to SBC-based programmers (Raspberry Pi, Orange Pi) over the network:
+Connect to SBC-based programmers (Raspberry Pi, Orange Pi, Banana Pi) over the network:
 
 ### Adding Network Device
 
 1. Click **"Add Network Device"** button
 2. Enter connection details:
-   - **Name**: Friendly name (e.g., "Lab Pi 4")
+   - **Name**: Friendly name (e.g., "Lab Pi 4", "Banana Pi F3")
    - **Address**: IP address or hostname
    - **Port**: Default 5000 for TCP
 3. Click **"Add"**
@@ -213,7 +260,7 @@ Connect to SBC-based programmers (Raspberry Pi, Orange Pi) over the network:
 
 ### SBC Setup
 
-On your Raspberry Pi or Orange Pi:
+On your Raspberry Pi, Orange Pi, or Banana Pi:
 
 ```bash
 # Start daemon with network access

@@ -20,12 +20,14 @@ You need a cheap microcontroller (~$2-60) or single board computer:
 - Raspberry Pi Pico / Pico 2 (recommended)
 - STM32F4 "Black Pill" (fastest MCU, v1.5+)
 - Arduino GIGA R1 WiFi (enterprise, v2.3+)
+- Teensy 4.0/4.1 (USB High Speed 480Mbps! v2.3.5+) ⚡
 - ESP32 (wireless, v1.5+)
 - STM32F103 "Blue Pill" (budget)
 
 **Single Board Computers (v2.3+):**
 - Raspberry Pi 3B+/4/5/Zero 2W
 - Orange Pi Zero 3/5
+- Banana Pi M2 Zero/M4 Berry/BPI-F3 (v2.3.5+) 🍌
 
 Plus wires to connect to your NAND chip.
 
@@ -39,17 +41,20 @@ Plus wires to connect to your NAND chip.
 | **RP2350 Pico 2** | High | ~$5 | ❌ | NV-DDR NAND |
 | **STM32F4** | Fast | ~$5 | ❌ | MCU Performance |
 | **Arduino GIGA** | Very High | ~$60 | ✅ | Enterprise |
+| **Teensy 4.0/4.1** | Very High | ~$20-30 | ❌ | USB HS Speed ⚡ |
 | **ESP32** | Medium | ~$4 | ✅ | Wireless |
 | **STM32F1** | Slow | ~$2 | ❌ | Budget |
 | **Raspberry Pi** | Very High | ~$35-75 | ✅ | Headless/Server |
 | **Orange Pi** | High | ~$15-50 | ✅ | Budget SBC |
+| **Banana Pi** | High | ~$15-35 | ✅ | RISC-V option 🍌 |
 
 **Raspberry Pi Pico (RP2040)** is recommended for beginners.
 **Raspberry Pi Pico 2 (RP2350)** for high-speed NV-DDR NAND.
 **STM32F4** is fastest MCU with USB OTG and FSMC.
 **Arduino GIGA** for enterprise with FMC, HS USB, WiFi.
+**Teensy 4.0/4.1** for USB High Speed (480Mbps) — 10-20x faster!
 **ESP32** enables wireless operation via WiFi/BLE.
-**Raspberry Pi/Orange Pi SBC** for headless server or high-speed operations.
+**Raspberry Pi/Orange Pi/Banana Pi SBC** for headless server or high-speed operations.
 
 ### Can I use Arduino?
 Yes! Arduino GIGA R1 WiFi is supported in v2.3+. It's the most powerful platform with STM32H747 dual-core, FMC hardware NAND controller, and WiFi/BLE.
@@ -159,4 +164,26 @@ Reading your own devices is legal. Reading devices you don't own may not be. Alw
 Reading is safe. Writing can potentially damage data if done incorrectly. Always backup first!
 
 ### Is my data safe?
-OpenFlash runs locally on your computer. No data is sent anywhere. The app doesn't require internet access.
+OpenFlash runs locally on your computer. No data is sent anywhere unless you use OpenFlash Cloud (v3.0+), which is opt-in.
+
+## OpenFlash Pro / Cloud (v3.0+)
+
+### What is OpenFlash Pro?
+OpenFlash Pro (v3.0) adds cloud features for professional users:
+- **Cloud sync** - Sync dumps, reports, projects across devices
+- **Team collaboration** - Share projects with your team
+- **Chip crowdsourcing** - Contribute to community chip database
+- **AI model updates** - Get latest AI models automatically
+- **Enterprise support** - Priority support tickets
+
+### Is OpenFlash Pro free?
+OpenFlash Pro has three tiers:
+- **Free** - Basic features, chip crowdsourcing
+- **Pro** - Cloud sync, team collaboration, AI updates
+- **Enterprise** - Priority support, unlimited storage
+
+### Do I need an account?
+No account needed for local features. Account required only for cloud features.
+
+### Where is my data stored?
+Cloud data is stored on OpenFlash servers. You can delete your data anytime. Local features work completely offline.

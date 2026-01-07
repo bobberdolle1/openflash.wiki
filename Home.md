@@ -19,7 +19,7 @@ OpenFlash is an open-source toolkit for reading, writing, and analyzing NAND fla
 3. **Core Library** - Shared logic for ECC, chip detection, and analysis
 4. **AI Engine** (v1.3+) - Intelligent pattern recognition and data recovery
 
-## Supported Platforms (v2.3+)
+## Supported Platforms (v3.0)
 
 | Platform | Price | Speed | WiFi | USB | Notes |
 |----------|-------|-------|------|-----|-------|
@@ -27,23 +27,28 @@ OpenFlash is an open-source toolkit for reading, writing, and analyzing NAND fla
 | RP2350 (Pico 2) | ~$5 | High | ❌ | CDC | NV-DDR support |
 | STM32F4 (Black Pill) | ~$5 | Fast | ❌ | OTG | FSMC hardware |
 | STM32H747 (Arduino GIGA) | ~$60 | Very High | ✅ | HS | Enterprise, FMC |
+| Teensy 4.0/4.1 | ~$20-30 | Very High | ❌ | HS 480M | USB High Speed! ⚡ |
 | ESP32 | ~$4 | Medium | ✅ | UART* | Wireless operation |
 | STM32F1 (Blue Pill) | ~$2 | Slow | ❌ | CDC | Ultra-budget |
 | Raspberry Pi (SBC) | ~$35-75 | Very High | ✅ | N/A | Linux GPIO, headless |
 | Orange Pi (SBC) | ~$15-50 | High | ✅ | N/A | Budget SBC |
+| Banana Pi (SBC) | ~$15-35 | High | ✅ | N/A | RISC-V option! 🍌 |
 
 *ESP32-S2/S3/C3 have native USB
 
 ## Key Features
 
 - **Multi-interface support** - Parallel NAND, SPI NAND, SPI NOR, eMMC, UFS
-- **9 platforms** - RP2040, RP2350, STM32F1, STM32F4, STM32H747, ESP32, Raspberry Pi, Orange Pi
+- **11 platforms** - RP2040, RP2350, STM32F1, STM32F4, STM32H747, ESP32, Teensy 4.x, Raspberry Pi, Orange Pi, Banana Pi
 - **WiFi operation** - Wireless dumping with ESP32, Arduino GIGA, or SBCs
 - **Network devices** - Connect to SBC programmers via TCP/Unix socket
 - **AI-powered analysis** - Pattern detection, anomaly detection, recovery suggestions
 - **ECC correction** - Hamming, BCH-4/8/16 for bit error recovery
 - **Filesystem detection** - SquashFS, UBIFS, JFFS2, U-Boot, compression formats
-- **NV-DDR support** - High-speed NAND with RP2350 (v2.3+)
+- **NV-DDR support** - High-speed NAND with RP2350, Teensy 4.x
+- **Cloud sync** (v3.0+) - Sync dumps, reports, projects to OpenFlash Cloud
+- **Team collaboration** (v3.0+) - Share projects with your team
+- **Chip crowdsourcing** (v3.0+) - Contribute to community chip database
 
 ## Philosophy
 
