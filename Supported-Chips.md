@@ -1,8 +1,10 @@
 # Supported NAND Chips
 
-OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, and eMMC flash chips. Below is a list of tested and known-working chips.
+OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, SPI NOR, and eMMC flash chips. Below is a list of tested and known-working chips.
 
-## Supported Platforms (v1.6+)
+**v2.2.0 Update:** Significantly expanded chip database with 150+ new chips across all flash types.
+
+## Supported Platforms (v2.2+)
 
 | Platform | Parallel NAND | SPI NAND | SPI NOR | eMMC | UFS | WiFi |
 |----------|---------------|----------|---------|------|-----|------|
@@ -12,6 +14,15 @@ OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, and eMMC flash chip
 | ESP32 | ✅ GPIO | ✅ VSPI | ✅ VSPI | ✅ VSPI | ❌ | ✅ |
 
 *FSMC available on STM32F446 only
+
+## Chip Count Summary (v2.2.0)
+
+| Type | Count | Manufacturers |
+|------|-------|---------------|
+| Parallel NAND | 60+ | Samsung, Micron, SK Hynix, Kioxia, Macronix, Winbond, ESMT |
+| SPI NAND | 55+ | GigaDevice, Winbond, Macronix, Micron, Kioxia, XTX, Foresee, Dosilicon, Zetta |
+| SPI NOR | 75+ | Winbond, Macronix, ISSI, GigaDevice, Micron, EON, XMC, Puya, Boya |
+| eMMC | 40+ | Samsung, Micron, SK Hynix, SanDisk, Kingston, Foresee |
 
 ## Interface Types
 

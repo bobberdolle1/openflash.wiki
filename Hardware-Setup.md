@@ -7,9 +7,13 @@ OpenFlash supports multiple microcontroller platforms and flash interfaces:
 | Platform | USB | WiFi | Speed | Cost | Notes |
 |----------|-----|------|-------|------|-------|
 | RP2040 (Pico) | ✅ | ❌ | Medium | ~$4 | Best for beginners |
+| RP2350 (Pico 2) | ✅ | ❌ | High | ~$5 | Enhanced PIO, NV-DDR |
 | STM32F1 (Blue Pill) | ✅ | ❌ | Low | ~$2 | Ultra-budget |
-| STM32F4 (Black Pill) | ✅ | ❌ | High | ~$5 | Best performance |
+| STM32F4 (Black Pill) | ✅ | ❌ | High | ~$5 | Best MCU performance |
+| STM32H747 (Arduino GIGA) | ✅ | ✅ | Very High | ~$60 | Enterprise features |
 | ESP32 | UART/USB | ✅ | Medium | ~$4 | Wireless operation |
+| Raspberry Pi (SBC) | N/A | ✅ | Very High | ~$35-75 | Linux GPIO, headless |
+| Orange Pi (SBC) | N/A | ✅ | High | ~$15-50 | Budget SBC option |
 
 ## Flash Interfaces
 
@@ -283,6 +287,201 @@ STM32F4 (Black Pill)       SPI NAND Flash
 - **Native USB OTG**: Better USB performance
 - **FSMC**: Hardware parallel NAND controller (F446)
 - **More RAM**: 128KB vs 20KB
+
+---
+
+## Raspberry Pi Pico 2 (RP2350) (v2.3+)
+
+The RP2350 is the successor to RP2040 with improved performance.
+
+### RP2350 Advantages
+
+- **Faster cores**: Dual Cortex-M33 @ 150MHz (vs M0+ @ 133MHz)
+- **More RAM**: 520KB SRAM (vs 264KB)
+- **Enhanced PIO**: Better timing for NV-DDR NAND
+- **Security**: ARM TrustZone, secure boot
+- **RISC-V option**: Can run Hazard3 RISC-V cores
+
+### RP2350 SPI NAND Pinout
+
+Same as RP2040 - direct pin compatibility:
+
+| SPI Signal | Pico 2 Pin | GPIO | Description |
+|------------|------------|------|-------------|
+| MISO (DO)  | Pin 21     | GP16 | Data Out    |
+| CS#        | Pin 22     | GP17 | Chip Select |
+| SCK        | Pin 24     | GP18 | Clock       |
+| MOSI (DI)  | Pin 25     | GP19 | Data In     |
+| GND        | Pin 23     | GND  | Ground      |
+| VCC (3.3V) | Pin 36     | 3V3  | Power       |
+
+### RP2350 Parallel NAND with NV-DDR
+
+For high-speed NV-DDR NAND (up to 400MT/s):
+
+| Signal | Pico 2 Pin | GPIO | Description |
+|--------|------------|------|-------------|
+| DQS    | Pin 26     | GP20 | Data Strobe |
+| RE_N   | Pin 27     | GP21 | Read Enable |
+| DQ0-7  | Pin 9-17   | GP6-13 | Data Bus |
+
+---
+
+## Raspberry Pi SBC (v2.3+)
+
+Use a full Raspberry Pi as a flash programmer via GPIO.
+
+### Supported Models
+
+| Model | SoC | GPIO Speed | Notes |
+|-------|-----|------------|-------|
+| Pi 3B+ | BCM2837B0 | Medium | Good balance |
+| Pi 4 | BCM2711 | High | Recommended |
+| Pi 5 | BCM2712 | Very High | Best performance |
+| Zero 2W | BCM2710A1 | Medium | Compact |
+
+### Raspberry Pi GPIO Pinout (SPI NAND)
+
+Uses hardware SPI (SPI0):
+
+| SPI Signal | Pi Pin | BCM GPIO | Description |
+|------------|--------|----------|-------------|
+| MISO (DO)  | Pin 21 | GPIO9    | Data Out    |
+| MOSI (DI)  | Pin 19 | GPIO10   | Data In     |
+| SCK        | Pin 23 | GPIO11   | Clock       |
+| CS#        | Pin 24 | GPIO8    | Chip Select |
+| GND        | Pin 6  | GND      | Ground      |
+| VCC (3.3V) | Pin 1  | 3V3      | Power       |
+
+### Raspberry Pi Wiring Diagram (SPI)
+
+```
+Raspberry Pi                SPI NAND Flash
+┌─────────────────┐        ┌──────────────┐
+│ GPIO9  (Pin 21) ──┼──────┼── DO (MISO)  │
+│ GPIO10 (Pin 19) ──┼──────┼── DI (MOSI)  │
+│ GPIO11 (Pin 23) ──┼──────┼── CLK        │
+│ GPIO8  (Pin 24) ──┼──────┼── CS#        │
+│ 3.3V   (Pin 1)  ──┼──────┼── VCC        │
+│ GND    (Pin 6)  ──┼──────┼── GND        │
+└─────────────────┘        └──────────────┘
+```
+
+### Raspberry Pi Parallel NAND Pinout
+
+| NAND Signal | Pi Pin | BCM GPIO |
+|-------------|--------|----------|
+| D0-D7       | Various | GPIO2-9 |
+| CLE         | Pin 11 | GPIO17   |
+| ALE         | Pin 13 | GPIO27   |
+| WE#         | Pin 15 | GPIO22   |
+| RE#         | Pin 16 | GPIO23   |
+| CE#         | Pin 18 | GPIO24   |
+| R/B#        | Pin 22 | GPIO25   |
+
+### Running on Raspberry Pi
+
+```bash
+# Install driver
+cargo install openflash-firmware-raspberry-pi
+
+# Run as daemon (requires root for GPIO)
+sudo openflash-gpio
+
+# Connect from desktop app via network
+# Or use local Unix socket
+```
+
+---
+
+## Arduino GIGA R1 WiFi (v2.3+)
+
+The most powerful Arduino platform for enterprise flash operations.
+
+### Arduino GIGA Specifications
+
+- **MCU**: STM32H747 dual-core
+  - Cortex-M7 @ 480MHz (main)
+  - Cortex-M4 @ 240MHz (WiFi/BLE)
+- **RAM**: 1MB
+- **Flash**: 2MB
+- **USB**: OTG HS (480Mbps)
+- **Connectivity**: WiFi + BLE (Murata)
+
+### Arduino GIGA SPI Pinout
+
+| SPI Signal | GIGA Pin | STM32 Pin | Description |
+|------------|----------|-----------|-------------|
+| SCK        | D13      | PA5       | Clock       |
+| MISO       | D12      | PA6       | Data Out    |
+| MOSI       | D11      | PA7       | Data In     |
+| CS#        | D10      | PA4       | Chip Select |
+| GND        | GND      | GND       | Ground      |
+| VCC (3.3V) | 3.3V     | 3V3       | Power       |
+
+### Arduino GIGA FMC Parallel NAND
+
+The STM32H747 has a Flexible Memory Controller (FMC) for hardware-accelerated parallel NAND:
+
+| NAND Signal | GIGA Pin | FMC Signal |
+|-------------|----------|------------|
+| D0-D15      | D22-D37  | FMC_D0-15  |
+| ALE         | D38      | FMC_A17    |
+| CLE         | D39      | FMC_A16    |
+| CE#         | D40      | FMC_NCE    |
+| WE#         | D41      | FMC_NWE    |
+| RE#         | D42      | FMC_NOE    |
+| R/B#        | D43      | FMC_NWAIT  |
+
+### Arduino GIGA Advantages
+
+- **Hardware ECC**: FMC has built-in ECC calculation
+- **16-bit bus**: Native x16 NAND support
+- **HS200 eMMC**: High-speed eMMC via SDMMC
+- **WiFi control**: Remote operation via WiFi
+
+---
+
+## Orange Pi (v2.3+)
+
+Budget SBC option for flash programming.
+
+### Supported Models
+
+| Model | SoC | GPIO | Cost | Notes |
+|-------|-----|------|------|-------|
+| Zero 3 | Allwinner H618 | 26-pin | ~$20 | Best value |
+| Zero 2W | Allwinner H616 | 26-pin | ~$18 | Pi Zero form factor |
+| 5 | Rockchip RK3588 | 26-pin | ~$50 | High performance |
+
+### Orange Pi SPI Pinout
+
+| SPI Signal | OPi Pin | GPIO | Description |
+|------------|---------|------|-------------|
+| MISO       | Pin 21  | PC0  | Data Out    |
+| MOSI       | Pin 19  | PC2  | Data In     |
+| SCK        | Pin 23  | PC1  | Clock       |
+| CS#        | Pin 24  | PC3  | Chip Select |
+| GND        | Pin 6   | GND  | Ground      |
+| VCC (3.3V) | Pin 1   | 3V3  | Power       |
+
+### Running on Orange Pi
+
+```bash
+# Install driver
+cargo install openflash-firmware-orange-pi
+
+# Run as daemon (requires root for /dev/mem)
+sudo openflash-gpio
+
+# Connect from desktop app via network
+```
+
+### Orange Pi Notes
+
+- GPIO libraries vary by SoC (Allwinner vs Rockchip)
+- Memory-mapped GPIO requires root access
+- SPI via /dev/spidev is more portable
 
 ## Next Steps
 

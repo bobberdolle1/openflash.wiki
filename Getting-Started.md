@@ -254,3 +254,170 @@ Use OpenFlash in your CI pipelines:
     openflash read -o verify.bin
     openflash compare firmware.bin verify.bin
 ```
+
+
+## Multi-device & Enterprise (v2.0+)
+
+OpenFlash v2.0 adds enterprise features for production environments.
+
+### Server Mode
+
+Start OpenFlash as a server for remote operation:
+
+```bash
+# Start server on default port 8080
+openflash server start
+
+# Start with custom configuration
+openflash server start --host 0.0.0.0 --port 8080 --config server.toml
+
+# Check server status
+openflash server status --url http://localhost:8080
+```
+
+### Device Pool Management
+
+Manage multiple OpenFlash devices:
+
+```bash
+# List all devices in pool
+openflash device list
+
+# Add a device to the pool
+openflash device add --name "Programmer 1" --uri "serial:///dev/ttyUSB0" --platform RP2040
+
+# Add device with tags
+openflash device add --name "Production Line A" --uri "tcp://192.168.1.100:5000" --tags production,high-speed
+
+# Remove device from pool
+openflash device remove dev-001
+```
+
+### Job Queue
+
+Submit and manage jobs across multiple devices:
+
+```bash
+# Submit a read job
+openflash job submit read dump.bin
+
+# Submit with specific device
+openflash job submit write firmware.bin --device dev-002
+
+# Submit with priority
+openflash job submit analyze dump.bin --priority high
+
+# Check job status
+openflash job status 123
+
+# List all jobs
+openflash job list --status running
+
+# Cancel a job
+openflash job cancel 123
+```
+
+### Parallel Dumping
+
+Use multiple devices for faster dumps:
+
+```bash
+# Parallel dump with 4 devices
+openflash parallel-dump -o dumps/ --devices 4
+
+# Custom chunk size
+openflash parallel-dump -o dumps/ --devices 4 --chunk-size 64M
+
+# Without merging (keep individual chunks)
+openflash parallel-dump -o dumps/ --devices 4 --merge false
+```
+
+### Production Line Integration
+
+Configure OpenFlash for production environments:
+
+```bash
+# Start production mode
+openflash production start -c production.toml
+
+# Check production status
+openflash production status --line line-001
+```
+
+Example production configuration:
+
+```toml
+# production.toml
+[line]
+id = "line-001"
+name = "Assembly Line A"
+auto_start = true
+verification = "full"
+
+[[stations]]
+id = "station-001"
+name = "Flash Station"
+device_id = "dev-001"
+
+[[stations.operations]]
+type = "detect_chip"
+expected = "K9F1G08U0E"
+
+[[stations.operations]]
+type = "erase"
+full = true
+
+[[stations.operations]]
+type = "program"
+firmware_path = "/firmware/latest.bin"
+verify = true
+
+[pass_criteria]
+max_bad_blocks = 20
+max_ecc_corrections = 100
+min_match_percent = 99.9
+max_time_secs = 300
+
+[logging]
+enabled = true
+log_dir = "./production_logs"
+format = "json"
+```
+
+### REST API
+
+Access OpenFlash via HTTP API:
+
+```bash
+# Get server status
+curl http://localhost:8080/api/v1/status
+
+# List devices
+curl http://localhost:8080/api/v1/devices
+
+# Submit job
+curl -X POST http://localhost:8080/api/v1/jobs \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Read job", "job_type": "read", "params": {"output": "dump.bin"}}'
+
+# Get job status
+curl http://localhost:8080/api/v1/jobs/123
+```
+
+### WebSocket Real-time Updates
+
+Connect to WebSocket for live updates:
+
+```javascript
+const ws = new WebSocket('ws://localhost:8080/ws');
+
+ws.onmessage = (event) => {
+  const msg = JSON.parse(event.data);
+  if (msg.type === 'JobUpdate') {
+    console.log(`Job ${msg.job_id}: ${msg.status} (${msg.progress}%)`);
+  }
+};
+
+// Subscribe to job updates
+ws.send(JSON.stringify({ type: 'Subscribe', job_ids: [123, 124] }));
+```
