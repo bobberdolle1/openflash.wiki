@@ -1,80 +1,198 @@
 # OpenFlash Wiki
 
-Welcome to the OpenFlash wiki! 🔥
+**[🇷🇺 Русская версия](Home-RU.md)**
 
-## Quick Links
+---
 
-- [Getting Started](Getting-Started.md)
-- [Hardware Setup](Hardware-Setup.md)
-- [Supported Chips](Supported-Chips.md)
-- [Troubleshooting](Troubleshooting.md)
-- [FAQ](FAQ.md)
+<div align="center">
 
-## What is OpenFlash?
+```
+     ██████╗ ██████╗ ███████╗███╗   ██╗███████╗██╗      █████╗ ███████╗██╗  ██╗
+    ██╔═══██╗██╔══██╗██╔════╝████╗  ██║██╔════╝██║     ██╔══██╗██╔════╝██║  ██║
+    ██║   ██║██████╔╝█████╗  ██╔██╗ ██║█████╗  ██║     ███████║███████╗███████║
+    ██║   ██║██╔═══╝ ██╔══╝  ██║╚██╗██║██╔══╝  ██║     ██╔══██║╚════██║██╔══██║
+    ╚██████╔╝██║     ███████╗██║ ╚████║██║     ███████╗██║  ██║███████║██║  ██║
+     ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═══╝╚═╝     ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+```
 
-OpenFlash is an open-source toolkit for reading, writing, and analyzing NAND flash memory. It consists of:
+**$4 hardware. Free software. Read any flash chip.**
 
-1. **Desktop Application** - Cross-platform GUI for controlling operations
-2. **Firmware** - Minimal code running on cheap microcontrollers
-3. **Core Library** - Shared logic for ECC, chip detection, and analysis
-4. **AI Engine** (v1.3+) - Intelligent pattern recognition and data recovery
+</div>
 
-## Supported Platforms (v3.0)
+---
 
-| Platform | Price | Speed | WiFi | USB | Notes |
-|----------|-------|-------|------|-----|-------|
-| RP2040 (Pico) | ~$4 | Medium | ❌ | CDC | Best for beginners |
-| RP2350 (Pico 2) | ~$5 | High | ❌ | CDC | NV-DDR support |
-| STM32F4 (Black Pill) | ~$5 | Fast | ❌ | OTG | FSMC hardware |
-| STM32H747 (Arduino GIGA) | ~$60 | Very High | ✅ | HS | Enterprise, FMC |
-| Teensy 4.0/4.1 | ~$20-30 | Very High | ❌ | HS 480M | USB High Speed! ⚡ |
-| ESP32 | ~$4 | Medium | ✅ | UART* | Wireless operation |
-| STM32F1 (Blue Pill) | ~$2 | Slow | ❌ | CDC | Ultra-budget |
-| Raspberry Pi (SBC) | ~$35-75 | Very High | ✅ | N/A | Linux GPIO, headless |
-| Orange Pi (SBC) | ~$15-50 | High | ✅ | N/A | Budget SBC |
-| Banana Pi (SBC) | ~$15-35 | High | ✅ | N/A | RISC-V option! 🍌 |
+## 📚 Documentation
 
-*ESP32-S2/S3/C3 have native USB
+| Guide | Description |
+|-------|-------------|
+| **[🆕 Complete Beginner's Guide](Beginners-Guide.md)** | Never used a flash programmer? Start here! |
+| [Getting Started](Getting-Started.md) | Installation and first steps |
+| [Hardware Setup](Hardware-Setup.md) | Wiring diagrams for all platforms |
+| [Supported Chips](Supported-Chips.md) | 230+ supported flash chips |
+| [Troubleshooting](Troubleshooting.md) | Common problems and solutions |
+| [FAQ](FAQ.md) | Frequently asked questions |
 
-## Key Features
+---
 
-- **Multi-interface support** - Parallel NAND, SPI NAND, SPI NOR, eMMC, UFS
-- **11 platforms** - RP2040, RP2350, STM32F1, STM32F4, STM32H747, ESP32, Teensy 4.x, Raspberry Pi, Orange Pi, Banana Pi
-- **WiFi operation** - Wireless dumping with ESP32, Arduino GIGA, or SBCs
-- **Network devices** - Connect to SBC programmers via TCP/Unix socket
-- **AI-powered analysis** - Pattern detection, anomaly detection, recovery suggestions
-- **ECC correction** - Hamming, BCH-4/8/16 for bit error recovery
-- **Filesystem detection** - SquashFS, UBIFS, JFFS2, U-Boot, compression formats
-- **NV-DDR support** - High-speed NAND with RP2350, Teensy 4.x
-- **Cloud sync** (v3.0+) - Sync dumps, reports, projects to OpenFlash Cloud
-- **Team collaboration** (v3.0+) - Share projects with your team
-- **Chip crowdsourcing** (v3.0+) - Contribute to community chip database
+## 🤔 What is OpenFlash?
 
-## Philosophy
+OpenFlash reads data from flash memory chips — the storage inside routers, IoT devices, game consoles, SSDs, and basically any electronic device.
 
-> "Cheap hardware, premium software"
+**Commercial programmers cost $200-2000.** OpenFlash uses a $4 microcontroller.
 
-All complex logic runs on your computer, not the microcontroller. This means:
-- ✅ Cheap hardware (~$4-5 for a Raspberry Pi Pico)
-- ✅ Easy firmware updates
-- ✅ Powerful analysis tools
-- ✅ Cross-platform support
-- ✅ Use what you have (MCU, SBC, or Arduino)
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│   Your Computer          $4 Microcontroller       Flash Chip    │
+│   ┌──────────┐           ┌──────────────┐        ┌─────────┐   │
+│   │ OpenFlash│◄── USB ──►│ Raspberry Pi │◄─wires─►│ NAND    │   │
+│   │   App    │           │    Pico      │        │ Memory  │   │
+│   └──────────┘           └──────────────┘        └─────────┘   │
+│                                                                 │
+│   All the brains         Dumb pipe              Your secrets   │
+│   (ECC, analysis, AI)    (just GPIO)            live here      │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-## Use Cases
+---
 
-- **Firmware extraction** from routers, IoT devices, game consoles
-- **Data recovery** from damaged flash storage
-- **Security research** and reverse engineering
-- **Embedded development** and debugging
-- **Educational purposes** - learn how NAND flash works
+## ⚡ Quick Start
 
-## Getting Help
+### No hardware? Try it now!
 
-- 📖 Check this wiki
-- 💬 [GitHub Discussions](https://github.com/bobberdolle1/openflash/discussions)
-- 🐛 [Report bugs](https://github.com/bobberdolle1/openflash/issues)
+1. [Download OpenFlash](https://github.com/openflash/openflash/releases)
+2. Click **Mock** → **Scan** → **Connect**
+3. Click **Dump NAND**
+4. Explore: Hex View, Bitmap, Analysis, AI
 
-## Contributing
+### Got a Raspberry Pi Pico?
 
-We welcome contributions! See [CONTRIBUTING.md](https://github.com/bobberdolle1/openflash/blob/main/CONTRIBUTING.md)
+1. Download firmware: `openflash-rp2040.uf2`
+2. Hold BOOTSEL, plug USB, drop file
+3. Wire to your chip ([see diagrams](Hardware-Setup.md))
+4. Open app → Scan → Connect → Dump
+
+---
+
+## 🔧 Supported Hardware
+
+### Microcontrollers
+
+| Platform | Price | Speed | USB | Best For |
+|----------|-------|-------|-----|----------|
+| **Raspberry Pi Pico** | ~$4 | ⭐⭐ | Full Speed | Beginners |
+| **Raspberry Pi Pico 2** | ~$5 | ⭐⭐⭐ | Full Speed | NV-DDR NAND |
+| **STM32F4 Black Pill** | ~$5 | ⭐⭐⭐ | Full Speed | Best MCU value |
+| **Teensy 4.0/4.1** | ~$20-30 | ⭐⭐⭐⭐⭐ | **High Speed** | Speed demons ⚡ |
+| **Arduino GIGA R1** | ~$60 | ⭐⭐⭐⭐ | High Speed | Enterprise + WiFi |
+| **ESP32** | ~$4 | ⭐⭐ | UART/USB | Wireless |
+
+### Single Board Computers
+
+| Platform | Price | Speed | Best For |
+|----------|-------|-------|----------|
+| **Raspberry Pi 4/5** | ~$35-75 | ⭐⭐⭐⭐ | Headless server |
+| **Orange Pi** | ~$15-50 | ⭐⭐⭐ | Budget SBC |
+| **Banana Pi** | ~$15-35 | ⭐⭐⭐ | RISC-V option 🍌 |
+
+### Flash Types
+
+| Type | Chips | Interface |
+|------|-------|-----------|
+| Parallel NAND | 60+ | 8-bit bus, 14 wires |
+| SPI NAND | 55+ | 4 wires |
+| SPI NOR | 75+ | 4 wires |
+| eMMC | 40+ | 4 wires (SPI mode) |
+| UFS | 10+ | Detection only |
+
+---
+
+## 🎯 Use Cases
+
+| Use Case | Description |
+|----------|-------------|
+| **Firmware extraction** | Dump firmware from routers, cameras, IoT devices |
+| **Data recovery** | Recover data from damaged flash storage |
+| **Security research** | Analyze firmware for vulnerabilities |
+| **Reverse engineering** | Understand how devices work |
+| **Embedded development** | Debug and test flash operations |
+| **Forensics** | Extract evidence from devices |
+| **Education** | Learn how flash memory works |
+
+---
+
+## 🧠 Key Features
+
+### Reading & Writing
+- Read any supported flash chip
+- Write/program chips with verification
+- Bad block management
+- Wear leveling tracking
+
+### Analysis
+- **AI-powered pattern detection** — finds encrypted, compressed, executable regions
+- **Filesystem detection** — SquashFS, UBIFS, JFFS2, ext4, FAT
+- **ECC correction** — Hamming, BCH-4/8/16
+- **Encryption key search** — finds AES keys in dumps
+- **Wear analysis** — estimates remaining chip life
+
+### Automation
+- **Python API** — `pip install pyopenflash`
+- **CLI tool** — `openflash read -o dump.bin`
+- **Batch processing** — process multiple chips
+- **REST API** — integrate with your tools
+
+### Cloud (v3.0+)
+- Sync dumps across devices
+- Team collaboration
+- Community chip database
+- AI model updates
+
+---
+
+## 📊 Speed Comparison
+
+| Platform | 1GB Dump Time | Transfer Speed |
+|----------|---------------|----------------|
+| Teensy 4.1 | **3-5 min** | ~3-5 MB/s |
+| Arduino GIGA | ~10 min | ~1.5 MB/s |
+| Raspberry Pi 4 | ~12 min | ~1.3 MB/s |
+| STM32F4 | ~25 min | ~650 KB/s |
+| RP2350 | ~30 min | ~550 KB/s |
+| RP2040 | ~45 min | ~370 KB/s |
+| ESP32 | ~50 min | ~330 KB/s |
+
+**Teensy 4.x uses USB High Speed (480 Mbit/s) — 10-20x faster than other MCUs!**
+
+---
+
+## 🆘 Getting Help
+
+| Resource | Link |
+|----------|------|
+| 📖 This wiki | You're here! |
+| 💬 Discussions | [GitHub Discussions](https://github.com/openflash/openflash/discussions) |
+| 🐛 Bug reports | [GitHub Issues](https://github.com/openflash/openflash/issues) |
+| 📧 Email | support@openflash.io |
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions!
+
+- **Test chips** — Report working/non-working chips
+- **Fix bugs** — Submit pull requests
+- **Improve docs** — Help others learn
+- **Translate** — Add your language
+
+See [CONTRIBUTING.md](https://github.com/openflash/openflash/blob/main/CONTRIBUTING.md)
+
+---
+
+<div align="center">
+
+**OpenFlash v3.0** · MIT License · Made with ❤️ by the community
+
+</div>

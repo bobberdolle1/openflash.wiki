@@ -1,4 +1,8 @@
-# Supported NAND Chips
+# Supported Chips
+
+**[🇷🇺 Русская версия](Supported-Chips-RU.md)**
+
+---
 
 OpenFlash supports parallel NAND (ONFI-compliant), SPI NAND, SPI NOR, and eMMC flash chips. Below is a list of tested and known-working chips.
 

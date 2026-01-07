@@ -1,5 +1,9 @@
 # Hardware Setup
 
+**[🇷🇺 Русская версия](Hardware-Setup-RU.md)**
+
+---
+
 OpenFlash supports multiple microcontroller platforms and flash interfaces:
 
 ## Supported Platforms

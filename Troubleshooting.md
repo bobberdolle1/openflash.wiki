@@ -1,5 +1,9 @@
 # Troubleshooting
 
+**[🇷🇺 Русская версия](Troubleshooting-RU.md)**
+
+---
+
 Common issues and solutions.
 
 ## Connection Issues

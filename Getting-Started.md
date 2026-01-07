@@ -1,5 +1,9 @@
 # Getting Started
 
+**[🇷🇺 Русская версия](Getting-Started-RU.md)**
+
+---
+
 This guide will help you get OpenFlash up and running.
 
 ## Prerequisites

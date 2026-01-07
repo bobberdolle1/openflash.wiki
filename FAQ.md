@@ -1,5 +1,9 @@
 # Frequently Asked Questions
 
+**[🇷🇺 Русская версия](FAQ-RU.md)**
+
+---
+
 ## General
 
 ### What is OpenFlash?
